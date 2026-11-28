@@ -1,116 +1,89 @@
-# ST Users by Group
+# ST Users by Group v1.0.0 — GLPI 11
 
-[Português (Brasil)](https://github.com/serviceticst/stbygroup/blob/main/README.md) | **English**
+[Português (Brasil)](https://github.com/serviceticst/stbygroup/blob/glpi11/README.md) | **English**
 
-![GLPI](https://img.shields.io/badge/GLPI-11%20%7C%2012-36527B) ![GLPI 11](https://img.shields.io/badge/GLPI%2011-v1.0.0-1769AA) ![GLPI 12](https://img.shields.io/badge/GLPI%2012-v2.0.0-1769AA) ![License](https://img.shields.io/badge/license-GPL--3.0--or--later-1B7F4B) ![Languages](https://img.shields.io/badge/languages-4-555555)
+![Release](https://img.shields.io/badge/release-v1.0.0-1769AA) ![GLPI](https://img.shields.io/badge/GLPI-11.x-36527B) ![PHP](https://img.shields.io/badge/PHP-8.2%2B-777BB4) ![License](https://img.shields.io/badge/license-GPL--3.0--or--later-1B7F4B)
 
-**Group-based user selection in native GLPI forms.**
+**Select users from a specific group in native GLPI forms.**
 
-Developed by **[Service TIC Soluções Tecnológicas](https://servicetic.com.br)**.
+Developed by **[Service TIC Technological Solutions](https://servicetic.com.br)**.
 
-## About the plugin
+[Main project documentation](https://github.com/serviceticst/stbygroup/blob/main/README.en.md)
 
-**ST Users by Group** adds a question type to native GLPI forms that restricts user selection to eligible direct members of a group configured by an administrator.
+## About this release
 
-The answer can be used in form conditions and in the configuration of native destinations and approval steps. This makes it possible to create service workflows in which requesters select, for example, a manager or responsible person from a predefined list of authorized users, without exposing every user in the platform.
+**ST Users by Group v1.0.0** is a plugin designed for GLPI 11 that restricts user selection in native forms to eligible members of a group configured by an administrator.
 
-## Features
+Integration with GLPI 11 includes native form conditions, destinations and approval steps, with server-side validation and CSRF protection.
 
-- **User from a group** question type integrated into the native form editor.
-- Configurable allowed group for each question, with an option to make the question mandatory.
-- Single-user selection and search by first name, last name, login and email, subject to eligibility and access criteria.
-- Use of answers in native GLPI conditions and approval steps, including ticket destination configuration.
-- Server-side validation of group membership and applicable access controls.
-- Support for cloning, exporting and importing forms that use the same registered question type.
-- Command-line diagnostics and plugin event logging.
-- Native Gettext translations, with no separate language settings.
-- Installation without core modifications, new database tables or additional external dependencies.
+## Release highlights
 
-## Which version should I install?
+- Identifier and directory: `stusersbygroup`.
+- PHP namespace: `GlpiPlugin\Stusersbygroup`.
+- Question type for selecting a single user from the allowed group, with search and eligibility validation.
+- Integration with native form conditions, destinations and approval steps.
+- Access, entity and profile controls and CSRF protection, with server-side validation.
+- Support for cloning, importing and exporting forms with the registered question type.
+- Internationalization with 111 translation keys across five compiled Gettext catalogs.
+- CLI diagnostics.
+- No core modifications, new database tables or additional external dependencies.
 
-| GLPI | Plugin | Minimum PHP for the plugin | ZIP file | Technical reference |
-| --- | --- | --- | --- | --- |
-| 11.x stable | **1.0.0** | 8.2 | `stusersbygroup-glpi11-v1.0.0.zip` | 11.0.13 |
-| 12.x stable | **2.0.0** | 8.3 | `stusersbygroup-glpi12-v2.0.0.zip` | 12.0.2 |
+## Compatibility
 
-Release documentation: [GLPI 11 — v1.0.0](./README-release-glpi11-v1.0.0.en.md) · [GLPI 12 — v2.0.0](./README-release-glpi12-v2.0.0.en.md).
+| Requirement | Version |
+| --- | --- |
+| Plugin | **1.0.0** |
+| GLPI | **11.x stable** |
+| Range | From 11.0.0 up to but not including 12.0.0 |
+| Technical reference | 11.0.13 |
+| Minimum PHP for the plugin | 8.2+ |
+| Directory | `stusersbygroup` |
+| License | GPL-3.0-or-later |
 
-Download the corresponding file from the **Releases** section of this repository. Also observe the PHP and extension requirements of your own GLPI version.
-
-The distributions are independent and share the `stusersbygroup` identifier. Do not mix their files or attempt to install them side by side in the same instance. The plugin compatibility checker may block a core version whose contracts have changed; listing a GLPI major version does not certify all its future releases.
+Also observe GLPI's own requirements. The contract checker may block incompatible versions. This package must not be installed on the other GLPI generation.
 
 ## Languages
 
-| Language | Locale | Question type label |
-| --- | --- | --- |
-| Brazilian Portuguese | `pt_BR` | Usuário de um grupo |
-| English | `en_GB` / `en_US` | User from a group |
-| Spanish | `es_ES` | Usuario de un grupo |
-| European Portuguese | `pt_PT` | Utilizador de um grupo |
+| Language | Locale |
+| --- | --- |
+| Brazilian Portuguese | `pt_BR` |
+| English | `en_GB`, `en_US` |
+| Spanish | `es_ES` |
+| European Portuguese | `pt_PT` |
 
-GLPI loads the `.mo` catalogs according to the user's language preference; the source `.po` files are also provided. Administrator-defined content, such as group names and question text, is not translated automatically. The name displayed in plugin administration may reflect metadata stored or cached by the GLPI core.
+The `.po` and `.mo` files are included. The language follows the user's GLPI preferences. Group names and administrator-defined form text are not translated automatically, and plugin administration may display metadata stored by the core.
 
-## Installation
+## Download and installation
 
-> [!IMPORTANT]
-> If you already use `stusuariosgrupo`, read the **Migrating from the previous plugin identity** section before installing or replacing files.
+Download **`stusersbygroup-glpi11-v1.0.0.zip`** from the files attached to this release (Assets).
 
-1. Verify the GLPI major version, PHP version and environment requirements.
-2. Download the correct ZIP from **Releases** and extract it into the configured GLPI plugins directory.
-3. Ensure there is exactly one `stusersbygroup/` directory directly inside that directory, without an extra parent folder. The service account must be able to read the files.
-4. Go to **Setup > Plugins**, then install and enable ST Users by Group.
-5. From the actual GLPI root directory, run the following commands as the service account:
+1. Extract the ZIP into the configured GLPI plugins directory. In Docker environments, use the corresponding persistent volume.
+2. Ensure the `stusersbygroup` folder is directly inside the plugins directory and is readable by the service account.
+3. Go to **Setup > Plugins**, then install and enable ST Users by Group.
+4. From the actual GLPI root directory, run the following commands as the service account:
 
    ```bash
    php bin/console cache:clear
    php bin/console plugins:stusersbygroup:diagnose --json
    ```
 
-In Docker environments, extract the files into the corresponding persistent plugins volume. Do not use `chmod 777`. See `INSTALL.md` inside the ZIP for complete instructions.
+5. Under **Administration > Forms**, add a **User from a group** question, select the allowed group and configure conditions and approval steps where applicable. Test the form in the service catalog.
 
-## Usage
+See `INSTALL.md` inside the ZIP for further details. For existing installations, create a backup before updating and review the package documentation.
 
-1. Create or verify the group and its members in GLPI.
-2. Open **Administration > Forms** and create or edit a form.
-3. Add a **User from a group** question and select the allowed group.
-4. Configure whether the question is mandatory and, if needed, use its answer in conditions or destination approval steps.
-5. Save the form and test it in the service catalog with a user representative of the intended access profile.
-6. Verify that only eligible users appear and that the destination and approval workflow run as configured.
+## Security and validation
 
-## Migrating from the previous plugin identity
+30 PHP files passed syntax checks, along with 36 local logic checks, 6 simulated JavaScript checks, 9 version policy tests and 5 MO catalogs. The complete GLPI 11 distribution was not available to run the suite against the actual core.
 
-ST Users by Group replaces the previous `stusuariosgrupo` identity. Changing the directory and namespace is not a simple folder-replacement upgrade.
+Local and simulated checks are not equivalent to full production functional testing. Web installation, approval workflows and all four languages in real sessions must undergo acceptance testing before deployment. See `TESTING.md`, `SECURITY.md` and `COMPATIBILITY.md` inside the package for results and limitations.
 
-> [!WARNING]
-> Do not uninstall the old plugin or open/save dependent forms during the transition. Create a restorable backup, validate the procedure on a copy of the database and follow the entire `UPGRADE.md` document for the appropriate distribution. Migrating the plugin identifier is not a GLPI core upgrade procedure.
+## Release files
 
-The new plugin provides an explicit migration procedure with a dry run, a plan and controlled rollback. The following dry run only reads the database and must be performed after the preparation described in `UPGRADE.md`:
+- `stusersbygroup-glpi11-v1.0.0.zip` — complete plugin, translations and documentation.
+- `MANIFEST.sha256` — file integrity manifest, included in the ZIP.
+- `LICENSE` — GPL v3 or later, included in the ZIP.
 
-```bash
-php bin/console plugins:stusersbygroup:migrate-identity --dry-run
-```
-
-The procedure is designed to preserve IDs, settings, conditions, destinations, approvals and historical values while updating question type references and answer metadata. Applying the migration requires maintenance mode, a backup, isolation of external database writers and a previously reviewed plan. No automatic migration takes place during installation. Re-export forms after migration.
-
-## Security and privacy
-
-The plugin uses server-side validation, GLPI authentication and CSRF mechanisms, entity and profile restrictions, group membership checks and compatibility checks. On GLPI 12, it retains the URL generation and parameterized query construction fixes from the previous codebase. See `SECURITY.md` for details and security limitations.
-
-## Validation and support
-
-Both packages passed syntax, local logic, language catalog and simulated migration checks. The GLPI 12 edition also passed isolated checks using the actual 12.0.2 distribution, without executing SQL against the user's database. The previous 2.0.2 codebase was confirmed to work in a staging environment; this does not automatically certify the renamed plugin.
-
-Full acceptance testing of the new distributions—including browser and database tests, approval workflows and migration—is still recommended before production deployment. Results and limitations are documented in `TESTING.md` inside each package.
-
-To report problems, use the repository's **Issues** section, when enabled, providing the GLPI, PHP and plugin versions, expected behavior and reproduction steps. Remove credentials, tokens and personal data from logs and screenshots.
-
-## Included documentation
-
-Each ZIP includes `INSTALL.md`, `UPGRADE.md`, `CHANGELOG.md`, `COMPATIBILITY.md`, `SECURITY.md`, `ARCHITECTURE.md`, `TESTING.md`, the license and the `MANIFEST.sha256` integrity manifest.
-
-## License and authorship
-
-Distributed under the **GNU General Public License v3.0 or later (GPL-3.0-or-later)**. See the `LICENSE` file included in the package.
+To report bugs, use the repository's **Issues** section, when enabled, providing versions, reproduction steps and sanitized logs.
 
 ***
 
@@ -125,4 +98,4 @@ Distributed under the **GNU General Public License v3.0 or later (GPL-3.0-or-lat
 - [![YouTube](https://img.icons8.com/ios-filled/16/ffffff/youtube-squared.png)](https://youtube.com/c/serviceticst) **YouTube**: [@serviceticst](https://youtube.com/c/serviceticst)
 - [![WhatsApp](https://img.icons8.com/ios-filled/16/ffffff/whatsapp.png)](https://whatsapp.com/channel/0029VaAkV3P59PwXAiDepu3N) **WhatsApp Channel**: [Join our channel](https://whatsapp.com/channel/0029VaAkV3P59PwXAiDepu3N)
 
-[![Service TIC Technological Solutions](https://github.com/user-attachments/assets/17192a13-f0b6-4531-add0-99c7f46c24b0)](https://servicetic.com.br/links/)
+[![Service TIC](https://github.com/user-attachments/assets/17192a13-f0b6-4531-add0-99c7f46c24b0)](https://servicetic.com.br/links/)
