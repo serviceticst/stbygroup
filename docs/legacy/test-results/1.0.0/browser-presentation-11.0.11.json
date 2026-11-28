@@ -1,0 +1,82 @@
+{
+  "version": "11.0.11",
+  "checks": [
+    {
+      "name": "anonymous_get_has_no_results",
+      "passed": true,
+      "detail": {
+        "status": 401,
+        "bodyPrefix": "\n<div class=\"card\">\n    <div class=\"card-body\">\n        <div role=\"alert\" class=\"alert alert-danger alert-important\">\n            <div class=\"d-flex\">\n         "
+      }
+    },
+    {
+      "name": "anonymous_post_has_no_results",
+      "passed": true,
+      "detail": {
+        "status": 401,
+        "bodyPrefix": "\n<div class=\"card\">\n    <div class=\"card-body\">\n        <div role=\"alert\" class=\"alert alert-danger alert-important\">\n            <div class=\"d-flex\">\n         "
+      }
+    },
+    {
+      "name": "keyboard_lookup_returns_member",
+      "passed": true
+    },
+    {
+      "name": "keyboard_enter_selects_correct_member",
+      "passed": true
+    },
+    {
+      "name": "light_desktop_native_palette",
+      "passed": true,
+      "detail": {
+        "background": "rgb(255, 255, 255)",
+        "color": "rgb(55, 65, 81)",
+        "width": 916
+      }
+    },
+    {
+      "name": "dark_desktop_native_palette",
+      "passed": true,
+      "detail": {
+        "background": "rgb(35, 46, 60)",
+        "color": "rgb(156, 168, 192)",
+        "width": 916
+      }
+    },
+    {
+      "name": "mobile_390px_no_horizontal_overflow",
+      "passed": true,
+      "detail": {
+        "viewport": 390,
+        "scroll": 390,
+        "fields": [
+          {
+            "left": 37,
+            "right": 353,
+            "width": 316
+          },
+          {
+            "left": 37,
+            "right": 353,
+            "width": 316
+          }
+        ]
+      }
+    },
+    {
+      "name": "no_javascript_runtime_errors",
+      "passed": true,
+      "detail": []
+    }
+  ],
+  "errors": [],
+  "chrome": "151.0.7922.34",
+  "success": true,
+  "final_presentation": {
+    "hint_status_class": "form-text text-body",
+    "light_hint_color": "rgb(31, 41, 55)",
+    "dark_hint_color": "rgb(230, 230, 230)",
+    "verified": true
+  },
+  "sanitization": "Local screenshot paths omitted. Screenshots are not included in the release."
+}

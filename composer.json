@@ -1,0 +1,14 @@
+{
+    "name": "servicetic/stusersbygroup",
+    "description": "Native GLPI 11 form question for selecting eligible group members.",
+    "type": "glpi-plugin",
+    "license": "GPL-3.0-or-later",
+    "require": {
+        "php": ">=8.2"
+    },
+    "autoload": {
+        "psr-4": {
+            "GlpiPlugin\\Stusersbygroup\\": "src/"
+        }
+    }
+}

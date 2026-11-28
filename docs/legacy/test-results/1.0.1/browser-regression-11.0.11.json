@@ -1,0 +1,263 @@
+{
+  "plugin_version": "1.0.1",
+  "glpi_version": "11.0.11",
+  "generated_at": "2026-10-23T18:43:31.708Z",
+  "checks": [
+    {
+      "name": "native_upgrade_reports_plugin_1_0_1",
+      "passed": true
+    },
+    {
+      "name": "selfservice_active_entity_is_root_only",
+      "passed": true,
+      "detail": {
+        "user_id": 5147,
+        "profile_id": 1,
+        "active_entity": 0,
+        "active_entities": [
+          0
+        ],
+        "recursive": false,
+        "profile_grants": {
+          "0": {
+            "id": 0,
+            "name": "Entidade raiz",
+            "is_recursive": 0
+          },
+          "21": {
+            "id": 21,
+            "name": "TI",
+            "is_recursive": 1
+          }
+        }
+      }
+    },
+    {
+      "name": "same_active_profile_has_recursive_ti_grant",
+      "passed": true
+    },
+    {
+      "name": "ti_form_with_plurix_group_renders_from_root_session",
+      "passed": true
+    },
+    {
+      "name": "obsolete_two_character_hint_absent",
+      "passed": true
+    },
+    {
+      "name": "required_empty_still_rejected",
+      "passed": true
+    },
+    {
+      "name": "open_empty_query_loads_first_20",
+      "passed": true
+    },
+    {
+      "name": "lookup_response_no_store",
+      "passed": true
+    },
+    {
+      "name": "page_2_shows_loading_more",
+      "passed": true
+    },
+    {
+      "name": "infinite_scroll_page_2",
+      "passed": true
+    },
+    {
+      "name": "page_3_shows_loading_more",
+      "passed": true
+    },
+    {
+      "name": "infinite_scroll_page_3",
+      "passed": true
+    },
+    {
+      "name": "three_pages_cover_all_45_without_duplicates_or_blocked_ids",
+      "passed": true
+    },
+    {
+      "name": "one_character_search_loads_results",
+      "passed": true
+    },
+    {
+      "name": "recursive_ti_child_candidate_available",
+      "passed": true
+    },
+    {
+      "name": "selected_candidate_id_is_correct",
+      "passed": true
+    },
+    {
+      "name": "lookup_without_csrf_rejected",
+      "passed": true
+    },
+    {
+      "name": "client_group_override_rejected",
+      "passed": true
+    },
+    {
+      "name": "all_five_blocked_candidate_types_excluded",
+      "passed": true
+    },
+    {
+      "name": "native_submit_blocks_unauthorized_sibling_without_writes",
+      "passed": true
+    },
+    {
+      "name": "denied_account_active_profile_is_selfservice",
+      "passed": true
+    },
+    {
+      "name": "ti_grant_on_inactive_profile_does_not_enable_field",
+      "passed": true
+    },
+    {
+      "name": "lookup_denies_without_ti_authorization_on_active_profile",
+      "passed": true
+    },
+    {
+      "name": "anonymous_lookup_returns_no_users",
+      "passed": true,
+      "detail": {
+        "status": 401
+      }
+    },
+    {
+      "name": "native_browser_submit_returns_200",
+      "passed": true,
+      "detail": {
+        "links_to_created_items": [
+          "<a href=\"/front/ticket.form.php?id=2\" data-bs-toggle=\"tooltip\" data-bs-placement=\"bottom\" title=\"STUG101-5faf3a Formulário TI\">STUG101-5faf3a Formulário TI</a>"
+        ]
+      }
+    },
+    {
+      "name": "answer_and_ticket_persist_exactly_once",
+      "passed": true,
+      "detail": {
+        "before": [
+          0,
+          0
+        ],
+        "after": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "stored_answer_preserves_selected_user_reference",
+      "passed": true
+    },
+    {
+      "name": "ticket_description_contains_choice_and_native_answer",
+      "passed": true
+    },
+    {
+      "name": "no_javascript_runtime_errors",
+      "passed": true,
+      "detail": []
+    }
+  ],
+  "http": [
+    {
+      "kind": "empty_first_page",
+      "status": 200,
+      "result_count": 20,
+      "more": true
+    },
+    {
+      "kind": "empty_page_2",
+      "status": 200,
+      "result_count": 20,
+      "more": true
+    },
+    {
+      "kind": "empty_page_3",
+      "status": 200,
+      "result_count": 5,
+      "more": false
+    },
+    {
+      "kind": "missing_csrf",
+      "status": 403
+    },
+    {
+      "kind": "forged_group",
+      "status": 400,
+      "body": {
+        "results": [],
+        "pagination": {
+          "more": false
+        },
+        "error": "Parâmetros de pesquisa inválidos."
+      }
+    },
+    {
+      "kind": "native_outsider_submit",
+      "status": 500,
+      "body": "{\"errors\":[]}"
+    },
+    {
+      "kind": "no_authorization_in_active_profile",
+      "status": 403,
+      "body": {
+        "results": [],
+        "pagination": {
+          "more": false
+        },
+        "error": "Você não possui permissão para consultar esses usuários, ou o grupo configurado não está disponível."
+      }
+    },
+    {
+      "kind": "native_positive_submit",
+      "status": 200,
+      "body": {
+        "links_to_created_items": [
+          "<a href=\"/front/ticket.form.php?id=2\" data-bs-toggle=\"tooltip\" data-bs-placement=\"bottom\" title=\"STUG101-5faf3a Formulário TI\">STUG101-5faf3a Formulário TI</a>"
+        ]
+      }
+    }
+  ],
+  "errors": [],
+  "fixture": {
+    "form": 26,
+    "question": 48,
+    "group": 36,
+    "entities": {
+      "PLURIX": 19,
+      "Atendimentos": 20,
+      "TI": 21,
+      "Nivel2": 22,
+      "Financeiro": 23
+    },
+    "eligible_count": 45
+  },
+  "chromium_version": "151.0.7922.34",
+  "session": {
+    "user_id": 5147,
+    "profile_id": 1,
+    "active_entity": 0,
+    "active_entities": [
+      0
+    ],
+    "recursive": false,
+    "profile_grants": {
+      "0": {
+        "id": 0,
+        "name": "Entidade raiz",
+        "is_recursive": 0
+      },
+      "21": {
+        "id": 21,
+        "name": "TI",
+        "is_recursive": 1
+      }
+    }
+  },
+  "success": true,
+  "finished_at": "2026-10-23T18:44:01.167Z",
+  "check_count": 29,
+  "passed": 29
+}

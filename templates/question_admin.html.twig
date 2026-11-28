@@ -1,0 +1,19 @@
+{# ST Users by Group — Service TIC. SPDX-License-Identifier: GPL-3.0-or-later #}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+
+<div class="stusersbygroup-config">
+    {{ fields.dropdownField('Group', group_field_name, group_id,
+        __('Allowed group', 'stusersbygroup'), {
+            'init': init,
+            'width': '100%',
+            'entity': group_entity_id,
+            'entity_sons': false,
+            'comments': false,
+            'addicon': false,
+            'specific_tags': group_input_attributes,
+            'aria_label': __('Allowed group', 'stusersbygroup'),
+            'mb': 'mb-1'
+        }
+    ) }}
+    <p class="text-muted small mb-0">{{ hint }}</p>
+</div>

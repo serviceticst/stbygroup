@@ -1,0 +1,1 @@
+OK 6 simulated DOM scope checks; no actual browser execution

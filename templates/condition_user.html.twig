@@ -1,0 +1,11 @@
+{# ST Users by Group — Service TIC. SPDX-License-Identifier: GPL-3.0-or-later #}
+<div class="me-2 value-selector flex-grow-1">
+    {# Native item references allow FormSerializer to remap users on import. #}
+    <input type="hidden" name="{{ input_name }}[itemtype]" value="User"
+           data-glpi-conditions-editor-value>
+    {% include '@stusersbygroup/question_enduser.html.twig' with {
+        field_name: input_name ~ '[items_id]',
+        field_label: input_label,
+        is_condition: true
+    } %}
+</div>

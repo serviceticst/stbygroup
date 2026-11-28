@@ -1,0 +1,17 @@
+{
+  "php_linted_files": 18,
+  "php_lint_failures": [],
+  "core_comparison": [
+    {
+      "glpi": "11.0.8",
+      "source_files_compared": 3877,
+      "changed_core_files": []
+    },
+    {
+      "glpi": "11.0.11",
+      "source_files_compared": 3888,
+      "changed_core_files": []
+    }
+  ],
+  "scope": "Syntax of packaged PHP; byte comparison of supplied GLPI src/templates/public/front/ajax/inc/bin with synthetic installed copies. Runtime configuration, caches, logs and vendor are outside this comparison."
+}

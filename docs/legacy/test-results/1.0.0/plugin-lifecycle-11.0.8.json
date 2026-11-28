@@ -1,0 +1,243 @@
+{
+  "glpi": "11.0.8",
+  "php": "8.3.6",
+  "suite": "Native plugin deactivate/uninstall/install/reinstall/activate in disposable synthetic labs",
+  "method": "Public native Plugin APIs, same code version throughout; dependent forms temporarily paused; no core patch or migration.",
+  "baseline_plugin_version": "1.0.0",
+  "dependent_forms_temporarily_paused": 1,
+  "native_tables_checked": 19,
+  "baseline": {
+    "glpi_configs": {
+      "rows": 297,
+      "sha256": "07c28324f7434079c01b1159551f1c8f919c679107e2fb52ef22094b9ba54414"
+    },
+    "glpi_entities": {
+      "rows": 1,
+      "sha256": "1f65b5549841148c2952db6c8b6b9983eb3d635b2a1184f8e5d6197fad3dad63"
+    },
+    "glpi_users": {
+      "rows": 8,
+      "sha256": "2fbfbfd80dab8b40f1aa80694b837b919af310abe9355ce2e60b5aeb2b73b607"
+    },
+    "glpi_groups": {
+      "rows": 2,
+      "sha256": "5efa1a3a7e96148ec5bebf88b80e84a0282bb8ef008c761b3a4cf8d0b475f3dc"
+    },
+    "glpi_groups_users": {
+      "rows": 2,
+      "sha256": "8dabfc4414b328de7703087005e7fb326c0af6693747e971149fe58db4c48727"
+    },
+    "glpi_profiles": {
+      "rows": 8,
+      "sha256": "eb676266ae5c193c5398878deb303f925421741158b3dc92062f3d4a73a4e4bc"
+    },
+    "glpi_profiles_users": {
+      "rows": 7,
+      "sha256": "dcefd39d4f45cbdfbf3c040889fbafe423e2a66abe4fb1a9a1e5d6d11d3196a8"
+    },
+    "glpi_forms_categories": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "glpi_forms_forms": {
+      "rows": 3,
+      "sha256": "60122b84bf7e2e65bb4b174bdd16aef16283508bde9752871b95a61625ad758d"
+    },
+    "glpi_forms_sections": {
+      "rows": 3,
+      "sha256": "d7e5db530c6a1fcd6091e49be60fbcdddf5e5081d62478ff369d0f599e0e3a63"
+    },
+    "glpi_forms_questions": {
+      "rows": 19,
+      "sha256": "7cd5a54d71d41cd9b2285cf6a7aad33a79c5a614a25f465d8bb4e4f54b66e568"
+    },
+    "glpi_forms_comments": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "glpi_forms_answerssets": {
+      "rows": 1,
+      "sha256": "3fa796531390ee9aacfd71b550401bafec7c1881d2ee4626466ef74fee801fe5"
+    },
+    "glpi_forms_destinations_answerssets_formdestinationitems": {
+      "rows": 1,
+      "sha256": "96bee092b6b6fa502f99042d84c7368fcd7b0f4639947c6dc6092d6882754525"
+    },
+    "glpi_forms_destinations_formdestinations": {
+      "rows": 3,
+      "sha256": "ef4ffc920fa8e3f0c56c5d311b0e72a9ddcb10037dddd8c874334c6ddad5c81c"
+    },
+    "glpi_forms_accesscontrols_formaccesscontrols": {
+      "rows": 3,
+      "sha256": "8057a6547b22970fe5dede126496c02e1c256f584a8dc84c8a7bfac3373acb06"
+    },
+    "glpi_tickets": {
+      "rows": 1,
+      "sha256": "21bf1fa448070de1b0863d6550d6450c2458d409670726420932a5723dc37bd6"
+    },
+    "glpi_tickets_users": {
+      "rows": 1,
+      "sha256": "e518caa47323ea1e1d2cc84a559aa178f28febdcfe13aa8b0db63c3d942f5737"
+    },
+    "glpi_groups_tickets": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "stages": [
+    {
+      "operation": "deactivate",
+      "public_native_api": "Plugin::unactivate",
+      "expected_state": 4,
+      "observed_state": 4,
+      "state_matches": true,
+      "same_plugin_version": true,
+      "all_native_counts_and_hashes_preserved": true,
+      "changed_native_tables": [],
+      "duration_ms": 17.592
+    },
+    {
+      "operation": "uninstall",
+      "public_native_api": "Plugin::uninstall",
+      "expected_state": 2,
+      "observed_state": 2,
+      "state_matches": true,
+      "same_plugin_version": true,
+      "all_native_counts_and_hashes_preserved": true,
+      "changed_native_tables": [],
+      "duration_ms": 8.815
+    },
+    {
+      "operation": "install_same_version",
+      "public_native_api": "Plugin::install",
+      "expected_state": 4,
+      "observed_state": 4,
+      "state_matches": true,
+      "same_plugin_version": true,
+      "all_native_counts_and_hashes_preserved": true,
+      "changed_native_tables": [],
+      "duration_ms": 15.545
+    },
+    {
+      "operation": "reinstall_same_version_again",
+      "public_native_api": "Plugin::install",
+      "expected_state": 4,
+      "observed_state": 4,
+      "state_matches": true,
+      "same_plugin_version": true,
+      "all_native_counts_and_hashes_preserved": true,
+      "changed_native_tables": [],
+      "duration_ms": 11.873
+    },
+    {
+      "operation": "activate",
+      "public_native_api": "Plugin::activate",
+      "expected_state": 1,
+      "observed_state": 1,
+      "state_matches": true,
+      "same_plugin_version": true,
+      "all_native_counts_and_hashes_preserved": true,
+      "changed_native_tables": [],
+      "duration_ms": 8.732
+    }
+  ],
+  "final": {
+    "glpi_configs": {
+      "rows": 297,
+      "sha256": "07c28324f7434079c01b1159551f1c8f919c679107e2fb52ef22094b9ba54414"
+    },
+    "glpi_entities": {
+      "rows": 1,
+      "sha256": "1f65b5549841148c2952db6c8b6b9983eb3d635b2a1184f8e5d6197fad3dad63"
+    },
+    "glpi_users": {
+      "rows": 8,
+      "sha256": "2fbfbfd80dab8b40f1aa80694b837b919af310abe9355ce2e60b5aeb2b73b607"
+    },
+    "glpi_groups": {
+      "rows": 2,
+      "sha256": "5efa1a3a7e96148ec5bebf88b80e84a0282bb8ef008c761b3a4cf8d0b475f3dc"
+    },
+    "glpi_groups_users": {
+      "rows": 2,
+      "sha256": "8dabfc4414b328de7703087005e7fb326c0af6693747e971149fe58db4c48727"
+    },
+    "glpi_profiles": {
+      "rows": 8,
+      "sha256": "eb676266ae5c193c5398878deb303f925421741158b3dc92062f3d4a73a4e4bc"
+    },
+    "glpi_profiles_users": {
+      "rows": 7,
+      "sha256": "dcefd39d4f45cbdfbf3c040889fbafe423e2a66abe4fb1a9a1e5d6d11d3196a8"
+    },
+    "glpi_forms_categories": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "glpi_forms_forms": {
+      "rows": 3,
+      "sha256": "60122b84bf7e2e65bb4b174bdd16aef16283508bde9752871b95a61625ad758d"
+    },
+    "glpi_forms_sections": {
+      "rows": 3,
+      "sha256": "d7e5db530c6a1fcd6091e49be60fbcdddf5e5081d62478ff369d0f599e0e3a63"
+    },
+    "glpi_forms_questions": {
+      "rows": 19,
+      "sha256": "7cd5a54d71d41cd9b2285cf6a7aad33a79c5a614a25f465d8bb4e4f54b66e568"
+    },
+    "glpi_forms_comments": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "glpi_forms_answerssets": {
+      "rows": 1,
+      "sha256": "3fa796531390ee9aacfd71b550401bafec7c1881d2ee4626466ef74fee801fe5"
+    },
+    "glpi_forms_destinations_answerssets_formdestinationitems": {
+      "rows": 1,
+      "sha256": "96bee092b6b6fa502f99042d84c7368fcd7b0f4639947c6dc6092d6882754525"
+    },
+    "glpi_forms_destinations_formdestinations": {
+      "rows": 3,
+      "sha256": "ef4ffc920fa8e3f0c56c5d311b0e72a9ddcb10037dddd8c874334c6ddad5c81c"
+    },
+    "glpi_forms_accesscontrols_formaccesscontrols": {
+      "rows": 3,
+      "sha256": "8057a6547b22970fe5dede126496c02e1c256f584a8dc84c8a7bfac3373acb06"
+    },
+    "glpi_tickets": {
+      "rows": 1,
+      "sha256": "21bf1fa448070de1b0863d6550d6450c2458d409670726420932a5723dc37bd6"
+    },
+    "glpi_tickets_users": {
+      "rows": 1,
+      "sha256": "e518caa47323ea1e1d2cc84a559aa178f28febdcfe13aa8b0db63c3d942f5737"
+    },
+    "glpi_groups_tickets": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "final_original_plugin_and_form_state_restored": true,
+  "all_final_native_counts_and_hashes_equal_baseline": true,
+  "failed": [],
+  "duration_ms": 70.875,
+  "bootstrap_output_bytes": 0,
+  "expected_unhashed_changes": [
+    "native plugin lifecycle state and logs",
+    "native cache invalidation",
+    "native lifecycle events"
+  ],
+  "fresh_process_verification": {
+    "plugin_active": true,
+    "plugin_version": "1.0.0",
+    "question_type_registered": true,
+    "custom_questions": 2,
+    "resolvable_custom_questions": 2,
+    "all_custom_questions_resolve": true,
+    "dependent_forms": 1,
+    "active_dependent_forms": 1,
+    "native_counts_and_hashes_equal_baseline": true
+  }
+}
