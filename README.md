@@ -8,6 +8,10 @@
 
 Desenvolvido pela **[Service TIC Soluções Tecnológicas](https://servicetic.com.br)**.
 
+## Demonstração em vídeo
+
+[![Assista ao vídeo](https://img.youtube.com/vi/jYU-vXVf0XQ/maxresdefault.jpg)](https://youtu.be/jYU-vXVf0XQ)
+
 ## Sobre o plugin
 
 O **ST Users by Group** adiciona um tipo de pergunta aos formulários nativos do GLPI que permite restringir a seleção de usuários aos integrantes diretos e elegíveis de um grupo configurado pelo administrador.
