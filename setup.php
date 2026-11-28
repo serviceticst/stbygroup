@@ -12,13 +12,12 @@ use GlpiPlugin\Stusersbygroup\QuestionType\Category;
 use GlpiPlugin\Stusersbygroup\QuestionType\UserFromGroup;
 use GlpiPlugin\Stusersbygroup\Validation\DestinationGuard;
 
-const PLUGIN_STUSERSBYGROUP_VERSION = '1.0.0';
+const PLUGIN_STUSERSBYGROUP_VERSION = '2.0.0';
 
 function plugin_init_stusersbygroup(): void
 {
     global $PLUGIN_HOOKS;
 
-    $PLUGIN_HOOKS[Hooks::CSRF_COMPLIANT]['stusersbygroup'] = true;
     if (!Plugin::isPluginActive('stusersbygroup') || !Compatibility::isSupported()) {
         return;
     }
@@ -54,8 +53,8 @@ function plugin_version_stusersbygroup(): array
         'homepage' => 'https://servicetic.com.br',
         'requirements' => [
             // Literal metadata: GLPI can discover this plugin BEFORE registering its PSR-4 loader.
-            'glpi' => ['min' => '11.0.0', 'max' => '12.0.0'],
-            'php' => ['min' => '8.2.0'],
+            'glpi' => ['min' => '12.0.0', 'max' => '13.0.0'],
+            'php' => ['min' => '8.3.0'],
         ],
     ];
 }
@@ -69,7 +68,7 @@ function plugin_stusersbygroup_check_prerequisites(): bool
     $missing = Compatibility::missingRequirements();
     if ($missing !== []) {
         echo htmlescape(sprintf(
-            __('ST Users by Group %s: stable GLPI 11 and PHP 8.2+ required. Incompatible requirement: %s.', 'stusersbygroup'),
+            __('ST Users by Group %s: stable GLPI 12 and PHP 8.3+ required. Incompatible requirement: %s.', 'stusersbygroup'),
             PLUGIN_STUSERSBYGROUP_VERSION,
             implode('; ', $missing),
         ));

@@ -70,12 +70,8 @@
                     transport: function (params, success, failure) {
                         const firstPage = Number(params.data.page) === 1;
                         status.textContent = firstPage ? texts.loading : texts.loadingMore;
-                        // Send GLPI's native reusable AJAX CSRF token explicitly.
-                        // No new token, session mechanism or endpoint is introduced.
-                        const token = document.querySelector('meta[property="glpi:csrf_token"]')?.content;
-                        if (token) {
-                            params.headers = {...params.headers, 'X-Glpi-Csrf-Token': token, 'X-Requested-With': 'XMLHttpRequest'};
-                        }
+                        // GLPI 12 checks native browser request metadata; no legacy token.
+                        params.headers = {...params.headers, 'X-Requested-With': 'XMLHttpRequest'};
                         const request = $.ajax(params);
                         request.done(function (data) {
                             status.textContent = firstPage && data.results.length === 0 ? texts.empty : '';

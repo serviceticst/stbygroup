@@ -11,8 +11,7 @@ use GlpiPlugin\Stusersbygroup\Compatibility;
 
 /**
  * Persisted question type: changes require an explicit migration.
- * GLPI 11.0.0 has no QuestionTypeValidationInterface; on that version the
- * inherited prepareEndUserAnswer() still rejects unauthorized submissions.
+ * GLPI 12 requires the native validation interface.
  */
 if (!Compatibility::isSupported()) {
     // Core may attempt to autoload an old saved question before checking the
@@ -20,12 +19,6 @@ if (!Compatibility::isSupported()) {
     return;
 }
 
-if (Compatibility::hasNativeQuestionValidation()) {
-    final class UserFromGroup extends UserFromGroupImplementation implements QuestionTypeValidationInterface
-    {
-    }
-} else {
-    final class UserFromGroup extends UserFromGroupImplementation
-    {
-    }
+final class UserFromGroup extends UserFromGroupImplementation implements QuestionTypeValidationInterface
+{
 }

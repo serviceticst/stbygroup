@@ -4,9 +4,9 @@
  * Integração com banco REAL, permitida somente em instalação descartável.
  *
  * Uso: php tests/integration.php /caminho/absoluto/glpi --apply-fixtures
- * Requer GLPI 11 estável compatível, plugin instalado/ativo, defaults de instalação
+ * Requer GLPI 12 estável compatível, plugin instalado/ativo, defaults de instalação
  * (admin usuário 2 / perfil 4, autosserviço perfil 1 e perfil 3 existente),
- * tabelas InnoDB e banco stug_1108, stug_11011 ou stug_test_<sufixo>.
+ * tabelas InnoDB e banco stug_1202 ou stug_test_<sufixo>.
  * Não contém credenciais: usa o config_db.php da cópia de teste indicada.
  *
  * Cria/edita fixtures STSEC-* em transação e verifica sua remoção após rollback.
@@ -67,16 +67,16 @@ $kernel->boot();
 global $DB, $GLPI_CACHE;
 $databaseName = (string) $DB->dbdefault;
 if (
-    !in_array($databaseName, ['stug_1108', 'stug_11011'], true)
+    !in_array($databaseName, ['stug_1202'], true)
     && preg_match('/\Astug_test_[a-z0-9_]+\z/D', $databaseName) !== 1
 ) {
     ob_end_clean();
-    fwrite(STDERR, "Recusado: o banco deve se chamar stug_1108, stug_11011 ou stug_test_<sufixo>. Não renomeie um banco de produção para contornar esta proteção.\n");
+    fwrite(STDERR, "Recusado: o banco deve se chamar stug_1202 ou stug_test_<sufixo>. Não renomeie um banco de produção para contornar esta proteção.\n");
     exit(2);
 }
 if (!\GlpiPlugin\Stusersbygroup\Compatibility::isSupported() || !Plugin::isPluginActive('stusersbygroup')) {
     ob_end_clean();
-    fwrite(STDERR, "Requer GLPI 11 estável compatível e stusersbygroup instalado e ativo.\n");
+    fwrite(STDERR, "Requer GLPI 12 estável compatível e stusersbygroup instalado e ativo.\n");
     exit(2);
 }
 foreach ($DB->request([
@@ -188,9 +188,9 @@ function fixtureEmail(int $userId, string $email, bool $default = false): int
 function lookup(int $formId, int $questionId, string $term = 'STSEC', array $overrides = [], bool $csrf = true): array
 {
     $data = array_replace(['form_id' => $formId, 'question_id' => $questionId, 'term' => $term, 'page' => 1], $overrides);
-    $server = ['HTTP_X_REQUESTED_WITH' => 'XMLHttpRequest'];
+    $server = ['HTTP_SEC_FETCH_SITE' => 'same-origin'];
     if ($csrf) {
-        $server['HTTP_X_GLPI_CSRF_TOKEN'] = Session::getNewCSRFToken(true);
+        $server['HTTP_X_REQUESTED_WITH'] = 'XMLHttpRequest';
     }
     $request = Request::create('/plugins/stusersbygroup/lookup', 'POST', $data, [], [], $server);
     $response = (new UserLookupController())($request);
@@ -200,9 +200,9 @@ function lookup(int $formId, int $questionId, string $term = 'STSEC', array $ove
 function validationLookup(int $formId, int $destinationId, array $overrides = [], bool $csrf = true): array
 {
     $data = array_replace(['form_id' => $formId, 'destination_id' => $destinationId], $overrides);
-    $server = ['HTTP_X_REQUESTED_WITH' => 'XMLHttpRequest'];
+    $server = ['HTTP_SEC_FETCH_SITE' => 'same-origin'];
     if ($csrf) {
-        $server['HTTP_X_GLPI_CSRF_TOKEN'] = Session::getNewCSRFToken(true);
+        $server['HTTP_X_REQUESTED_WITH'] = 'XMLHttpRequest';
     }
     $request = Request::create('/plugins/stusersbygroup/validation-questions', 'POST', $data, [], [], $server);
     $response = (new ValidationQuestionsController())($request);
@@ -331,7 +331,7 @@ try {
     verify('approval_editor_restores_only_saved_custom_selections', ($approvalPayload['selected_by_index'][0] ?? null) === [(string) $questionId]);
     verify('approval_editor_payload_is_minimal', array_keys($approvalPayload) === ['questions', 'selected_by_index'] && array_keys($approvalPayload['questions'][0] ?? []) === ['id', 'text']);
     verify('approval_editor_response_is_not_cacheable', str_contains((string) $approvalResponse->headers->get('Cache-Control'), 'no-store'));
-    verify('approval_editor_missing_csrf_denied', validationLookup($formId, $destinationId, csrf: false)[0] === 403);
+    verify('approval_editor_missing_ajax_intent_denied', validationLookup($formId, $destinationId, csrf: false)[0] === 403);
     verify('approval_editor_destination_form_mismatch_denied', validationLookup($formId, $foreignDestinationId)[0] === 403);
     verify('approval_editor_missing_destination_denied', validationLookup($formId, 2147483647)[0] === 403);
     verify('approval_editor_array_form_id_denied', validationLookup($formId, $destinationId, ['form_id' => [$formId]])[0] === 400);
@@ -490,7 +490,7 @@ try {
     verify('lookup_no_store', str_contains((string) $response->headers->get('Cache-Control'), 'no-store'));
     verify('lookup_empty_term_success', lookup($formId, $questionId, '')[0] === 200);
     verify('lookup_one_character_success', lookup($formId, $questionId, 'S')[0] === 200);
-    verify('lookup_missing_csrf_denied', lookup($formId, $questionId, csrf: false)[0] === 403);
+    verify('lookup_missing_ajax_intent_denied', lookup($formId, $questionId, csrf: false)[0] === 403);
     verify('lookup_wrong_form_binding_denied', lookup($otherForm, $questionId)[0] === 403);
     verify('lookup_native_question_denied', lookup($formId, $nativeId)[0] === 403);
     verify('lookup_forged_group_parameter_denied', lookup($formId, $questionId, overrides: ['groups_id' => $otherGroup])[0] === 400);
@@ -651,7 +651,7 @@ try {
     verify('controller_one_character_returns_scoped_results', $oneStatus === 200 && $onePayload === $pages[1]);
     [$lastStatus, $lastPayload] = lookup($scopeFormId, $scopeQuestionId, '', ['page' => 3]);
     verify('controller_last_page_has_no_more_results', $lastStatus === 200 && $lastPayload === $pages[3]);
-    verify('empty_query_still_requires_csrf', lookup($scopeFormId, $scopeQuestionId, '', csrf: false)[0] === 403);
+    verify('empty_query_still_requires_ajax_intent', lookup($scopeFormId, $scopeQuestionId, '', csrf: false)[0] === 403);
     $savedShowAll = $_SESSION['glpishowallentities'] ?? null;
     $_SESSION['glpishowallentities'] = 1;
     verify('native_show_all_shortcut_never_broadens_explicit_scope', UserRepository::search($recursiveContext, '', 1) === $pages[1] && UserRepository::findEligible($recursiveContext, $scopeSiblingMember) === null);

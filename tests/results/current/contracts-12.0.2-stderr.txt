@@ -1,0 +1,4 @@
+PHP Deprecated:  Method Symfony\Component\Routing\Attribute\Route::getPath() is deprecated since symfony/routing:7.4, Use the "path" property instead in /tmp/stwork/12/stusersbygroup/tests/run.php on line 461
+PHP Deprecated:  Method Symfony\Component\Routing\Attribute\Route::getMethods() is deprecated since symfony/routing:7.4, Use the "methods" property instead in /tmp/stwork/12/stusersbygroup/tests/run.php on line 464
+PHP Deprecated:  Method Symfony\Component\Routing\Attribute\Route::getPath() is deprecated since symfony/routing:7.4, Use the "path" property instead in /tmp/stwork/12/stusersbygroup/tests/run.php on line 490
+PHP Deprecated:  Method Symfony\Component\Routing\Attribute\Route::getMethods() is deprecated since symfony/routing:7.4, Use the "methods" property instead in /tmp/stwork/12/stusersbygroup/tests/run.php on line 491

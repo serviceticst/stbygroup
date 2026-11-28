@@ -1,0 +1,1 @@
+OK 90 checks for both rendering methods with simulated GLPI contracts and no Plugin::getWebDir; no real Twig/HTTP/DB.

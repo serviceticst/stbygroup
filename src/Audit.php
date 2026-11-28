@@ -22,11 +22,11 @@ final class Audit
     private static array $requestEvents = [];
 
     /**
-     * Log a fixed event code and structural IDs only.
+     * Log a fixed event code, structural IDs and optional exception location.
      * Names, search terms, submitted answers, tokens and exception text are excluded.
      * Native GLPI logging configuration remains authoritative.
      */
-    public static function event(string $code, array $ids = []): void
+    public static function event(string $code, array $ids = [], ?Throwable $exception = null): void
     {
         if (preg_match('/\A[a-z][a-z0-9_]{0,63}\z/D', $code) !== 1) {
             $code = 'invalid_event_code';
@@ -59,6 +59,14 @@ final class Audit
             } elseif (($id = Input::positiveId($value)) !== null) {
                 $event[$key] = $id;
             }
+        }
+
+        // Unexpected failures need enough context for troubleshooting, without
+        // exception messages, SQL, input data, tokens, or full filesystem paths.
+        if ($exception !== null) {
+            $event['exception_type'] = get_class($exception);
+            $event['source_file'] = basename($exception->getFile());
+            $event['source_line'] = $exception->getLine();
         }
 
         try {

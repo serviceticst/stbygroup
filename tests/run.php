@@ -141,10 +141,10 @@ check('prerequisite hook succeeds with real distribution APIs', static function 
     expectSame(true, plugin_stusersbygroup_check_prerequisites());
     expectSame(['min' => Compatibility::MIN_GLPI, 'max' => Compatibility::MAX_GLPI], plugin_version_stusersbygroup()['requirements']['glpi']);
 });
-foreach (['11.0.0', '11.0.1', '11.0.8', '11.0.13', '11.0.99', '11.0.100', '11.1.0', '11.99.99'] as $version) {
-    check('stable GLPI 11 version policy allows ' . $version, static fn() => expectSame(true, Compatibility::supportsVersion($version)));
+foreach (['12.0.0', '12.0.1', '12.0.2', '12.0.13', '12.0.99', '12.0.100', '12.1.0', '12.99.99'] as $version) {
+    check('stable GLPI 12 version policy allows ' . $version, static fn() => expectSame(true, Compatibility::supportsVersion($version)));
 }
-foreach (['', '10.0.26', '12.0.0', '12.0.0-rc1', '11.0.14-dev', '11.0.13-rc1', '11', '11.0.13foo'] as $version) {
+foreach (['', '10.0.26', '11.0.13', '13.0.0', '12.0.0-rc1', '12.0.14-dev', '12.0.13-rc1', '12', '12.0.13foo'] as $version) {
     check('version policy rejects ' . ($version ?: 'empty'), static fn() => expectSame(false, Compatibility::supportsVersion($version)));
 }
 
@@ -308,33 +308,33 @@ check('condition editor retains visibility/empty and adds scoped User ID compari
     $handlers = $type->getConditionHandlers(new GroupConfig(24));
     expectSame([VisibilityConditionHandler::class, EmptyConditionHandler::class, UserConditionHandler::class], array_map('get_class', $handlers));
     $empty = $handlers[1];
-    expectSame(true, $empty->applyValueOperator('', ValueOperator::EMPTY, null));
-    expectSame(false, $empty->applyValueOperator('17', ValueOperator::EMPTY, null));
-    expectSame(true, $empty->applyValueOperator($snapshot, ValueOperator::NOT_EMPTY, null));
+    expectSame(true, $empty->applyValueOperator('', ValueOperator::EMPTY, null, null));
+    expectSame(false, $empty->applyValueOperator('17', ValueOperator::EMPTY, null, null));
+    expectSame(true, $empty->applyValueOperator($snapshot, ValueOperator::NOT_EMPTY, null, null));
 });
 check('native User equality compares IDs before and after answer persistence', static function () use ($snapshot): void {
     $handler = new UserConditionHandler();
     $reference = ['itemtype' => User::class, 'items_id' => 17];
-    expectSame(true, $handler->applyValueOperator('17', ValueOperator::EQUALS, $reference));
-    expectSame(true, $handler->applyValueOperator($snapshot, ValueOperator::EQUALS, $reference));
-    expectSame(false, $handler->applyValueOperator('18', ValueOperator::EQUALS, $reference));
-    expectSame(true, $handler->applyValueOperator('18', ValueOperator::NOT_EQUALS, $reference));
-    expectSame(false, $handler->applyValueOperator($snapshot, ValueOperator::NOT_EQUALS, $reference));
-    expectSame(false, $handler->applyValueOperator($snapshot, ValueOperator::CONTAINS, $reference));
+    expectSame(true, $handler->applyValueOperator('17', ValueOperator::EQUALS, $reference, null));
+    expectSame(true, $handler->applyValueOperator($snapshot, ValueOperator::EQUALS, $reference, null));
+    expectSame(false, $handler->applyValueOperator('18', ValueOperator::EQUALS, $reference, null));
+    expectSame(true, $handler->applyValueOperator('18', ValueOperator::NOT_EQUALS, $reference, null));
+    expectSame(false, $handler->applyValueOperator($snapshot, ValueOperator::NOT_EQUALS, $reference, null));
+    expectSame(false, $handler->applyValueOperator($snapshot, ValueOperator::CONTAINS, $reference, null));
 });
 check('User condition ignores names and preserves optional-empty semantics', static function () use ($snapshot): void {
     $handler = new UserConditionHandler();
     $renamed = ['itemtype' => User::class, 'items_id' => '17', 'label' => 'Nome alterado'];
-    expectSame(true, $handler->applyValueOperator($snapshot, ValueOperator::EQUALS, $renamed));
-    expectSame(false, $handler->applyValueOperator('', ValueOperator::EQUALS, $renamed));
-    expectSame(true, $handler->applyValueOperator('', ValueOperator::NOT_EQUALS, $renamed));
+    expectSame(true, $handler->applyValueOperator($snapshot, ValueOperator::EQUALS, $renamed, null));
+    expectSame(false, $handler->applyValueOperator('', ValueOperator::EQUALS, $renamed, null));
+    expectSame(true, $handler->applyValueOperator('', ValueOperator::NOT_EQUALS, $renamed, null));
 });
 check('malformed User condition operands fail closed', static function (): void {
     $handler = new UserConditionHandler();
     foreach ([0, '0', true, '17e0', ['itemtype' => 'Group', 'items_id' => 17], ['items_id' => 17], ['17']] as $invalid) {
-        expectSame(false, $handler->applyValueOperator('17', ValueOperator::EQUALS, $invalid));
-        expectSame(false, $handler->applyValueOperator('17', ValueOperator::NOT_EQUALS, $invalid));
-        expectSame(false, $handler->applyValueOperator($invalid, ValueOperator::NOT_EQUALS, '17'));
+        expectSame(false, $handler->applyValueOperator('17', ValueOperator::EQUALS, $invalid, null));
+        expectSame(false, $handler->applyValueOperator('17', ValueOperator::NOT_EQUALS, $invalid, null));
+        expectSame(false, $handler->applyValueOperator($invalid, ValueOperator::NOT_EQUALS, '17', null));
     }
 });
 
@@ -407,6 +407,17 @@ check('final preparation rejects direct anonymous and malformed submissions', st
         expectThrows(static fn() => $type->prepareEndUserAnswer($question, $value), RuntimeException::class);
     }
 });
+check('native GLPI 12 CSRF with AJAX intent', static function (): void {
+    $guard = \GlpiPlugin\Stusersbygroup\RequestGuard::class;
+    $headers = ['HTTP_X_REQUESTED_WITH' => 'XMLHttpRequest'];
+    expectSame(true, $guard::allowsAjax(Request::create('/lookup', 'POST', [], [], [], $headers + ['HTTP_SEC_FETCH_SITE' => 'same-origin'])));
+    foreach (['cross-site', 'same-site', 'invalid'] as $site) {
+        expectSame(false, $guard::allowsAjax(Request::create('/lookup', 'POST', [], [], [], $headers + ['HTTP_SEC_FETCH_SITE' => $site])));
+    }
+    expectSame(false, $guard::allowsAjax(Request::create('/lookup', 'POST', [], [], [], ['HTTP_SEC_FETCH_SITE' => 'same-origin'])));
+    expectSame(false, $guard::allowsAjax(Request::create('/lookup', 'GET', [], [], [], $headers)));
+});
+
 check('lookup controller refuses anonymous callers', static function (): void {
     $request = Request::create('/lookup', 'POST', ['form_id' => '1', 'question_id' => '42', 'term' => 'Ana']);
     $response = (new UserLookupController())($request);

@@ -1,5 +1,5 @@
-OK pt_BR: 111 translated keys, format placeholders checked
-OK en_GB: 111 translated keys, format placeholders checked
-OK en_US: 111 translated keys, format placeholders checked
-OK es_ES: 111 translated keys, format placeholders checked
-OK pt_PT: 111 translated keys, format placeholders checked
+OK pt_BR: 115 translated keys, format placeholders checked
+OK en_GB: 115 translated keys, format placeholders checked
+OK en_US: 115 translated keys, format placeholders checked
+OK es_ES: 115 translated keys, format placeholders checked
+OK pt_PT: 115 translated keys, format placeholders checked

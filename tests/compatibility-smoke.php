@@ -4,8 +4,8 @@ declare(strict_types=1);
 if (PHP_SAPI !== 'cli') { http_response_code(404); exit(2); }
 require_once dirname(__DIR__) . '/src/Compatibility.php';
 use GlpiPlugin\Stusersbygroup\Compatibility;
-$version = getenv('GLPI_TEST_VERSION') ?: '11.0.13';
-$expected = preg_match('/\A11\.\d+\.\d+\z/D', $version) === 1;
+$version = getenv('GLPI_TEST_VERSION') ?: '12.0.2';
+$expected = preg_match('/\A12\.\d+\.\d+\z/D', $version) === 1;
 if (Compatibility::supportsVersion($version) !== $expected) {
     throw new RuntimeException('Unexpected version decision: ' . $version);
 }

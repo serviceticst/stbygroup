@@ -13,6 +13,7 @@ use GlpiPlugin\Stusersbygroup\AccessPolicy;
 use GlpiPlugin\Stusersbygroup\Audit;
 use GlpiPlugin\Stusersbygroup\Compatibility;
 use GlpiPlugin\Stusersbygroup\Input;
+use GlpiPlugin\Stusersbygroup\RequestGuard;
 use GlpiPlugin\Stusersbygroup\RateLimiter;
 use GlpiPlugin\Stusersbygroup\UserRepository;
 use Plugin;
@@ -25,8 +26,7 @@ use Throwable;
 
 final class UserLookupController extends AbstractController
 {
-    // GLPI 11.0.x plugin routing does not consistently handle Symfony's
-    // MethodNotAllowedException. Enforce POST inside the controller instead.
+    // Explicit method check also protects direct invocations.
     #[Route('/lookup', name: 'stusersbygroup_lookup')]
     #[SecurityStrategy(Firewall::STRATEGY_AUTHENTICATED)]
     public function __invoke(Request $request): Response
@@ -40,10 +40,8 @@ final class UserLookupController extends AbstractController
             return $this->error(__('You do not have permission to look up these users.', 'stusersbygroup'), 403);
         }
 
-        // The GLPI kernel already checks CSRF. Preserve the token here too,
-        // keeping the controller safe when invoked directly in integration tests.
-        $token = $request->headers->get('X-Glpi-Csrf-Token');
-        if (!is_string($token) || strlen($token) > 128 || !Session::validateCSRF(['_glpi_csrf_token' => $token], true)) {
+        // GLPI 12 uses native fetch-metadata CSRF validation.
+        if (!RequestGuard::allowsAjax($request)) {
             Audit::event('lookup_csrf_denied');
             return $this->error(__('Your session has expired. Reload the form.', 'stusersbygroup'), 403);
         }
@@ -85,8 +83,8 @@ final class UserLookupController extends AbstractController
         } catch (DomainException) {
             Audit::event('lookup_denied', ['form_id' => $formId, 'question_id' => $questionId]);
             return $this->error(__('You do not have permission to look up these users, or the configured group is unavailable.', 'stusersbygroup'), 403);
-        } catch (Throwable) {
-            Audit::event('lookup_failed', ['form_id' => $formId, 'question_id' => $questionId]);
+        } catch (Throwable $exception) {
+            Audit::event('lookup_failed', ['form_id' => $formId, 'question_id' => $questionId], $exception);
             return $this->error(__('Unable to load users. Try again.', 'stusersbygroup'), 503);
         }
     }

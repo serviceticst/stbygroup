@@ -11,7 +11,9 @@ namespace GlpiPlugin\Stusersbygroup;
 
 use Config;
 use DomainException;
+use Glpi\DBAL\QueryExpression;
 use Glpi\DBAL\QueryFunction;
+use Glpi\DBAL\QueryValue;
 use Glpi\DBAL\QuerySubQuery;
 use User;
 
@@ -63,25 +65,7 @@ final class UserRepository
 
         $criteria = self::criteria($context);
         foreach ($terms as $token) {
-            // Native LOCATE quotes the token as a value. It treats % and _ literally,
-            // including when MySQL's NO_BACKSLASH_ESCAPES SQL mode is enabled.
-            $criteria['WHERE'][] = [
-                'OR' => [
-                    ['RAW' => [(string) QueryFunction::locate($token, 'glpi_users.firstname') => ['>', 0]]],
-                    ['RAW' => [(string) QueryFunction::locate($token, 'glpi_users.realname') => ['>', 0]]],
-                    ['RAW' => [(string) QueryFunction::locate($token, 'glpi_users.name') => ['>', 0]]],
-                    // Keep emails inside a subquery so multiple addresses cannot
-                    // duplicate users or change the page size/order. The outer
-                    // query still applies every group/entity/account restriction.
-                    ['glpi_users.id' => new QuerySubQuery([
-                        'SELECT' => 'users_id',
-                        'FROM' => 'glpi_useremails',
-                        'WHERE' => [
-                            'RAW' => [(string) QueryFunction::locate($token, 'email') => ['>', 0]],
-                        ],
-                    ])],
-                ],
-            ];
+            $criteria['WHERE'][] = self::termCriteria($token);
         }
 
         $criteria['ORDERBY'] = [
@@ -112,6 +96,25 @@ final class UserRepository
             'results' => $results,
             'pagination' => ['more' => $more],
         ];
+    }
+
+    /** Keep the term as a bound value in both the outer query and the email subquery. */
+    private static function termCriteria(string $token): array
+    {
+        $contains = static function (string $column) use ($token): QueryExpression {
+            $locate = QueryFunction::locate(new QueryValue($token), $column);
+            return new QueryExpression($locate->getValue() . ' > 0', null, $locate->getParams());
+        };
+        return ['OR' => [
+            $contains('glpi_users.firstname'),
+            $contains('glpi_users.realname'),
+            $contains('glpi_users.name'),
+            ['glpi_users.id' => new QuerySubQuery([
+                'SELECT' => 'users_id',
+                'FROM' => 'glpi_useremails',
+                'WHERE' => [$contains('email')],
+            ])],
+        ]];
     }
 
     /** Text only; the output boundary must apply HTML escaping when needed. */

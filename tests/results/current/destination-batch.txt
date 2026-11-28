@@ -1,0 +1,1 @@
+OK GLPI=12.0.2 simulated iterator: empty=0 queries; 1001 IDs=3 queries; only custom type retained

@@ -55,7 +55,8 @@ final class AccessPolicy
 
         try {
             $form = $persisted->getForm();
-        } catch (Throwable) {
+        } catch (Throwable $exception) {
+            Audit::event('question_context_failed', $ids, $exception);
             self::deny('question_denied', $ids);
         }
 
@@ -77,7 +78,8 @@ final class AccessPolicy
 
         try {
             $config = $persisted->getExtraDataConfig();
-        } catch (Throwable) {
+        } catch (Throwable $exception) {
+            Audit::event('group_config_failed', $ids, $exception);
             self::deny('group_unavailable', $ids, true);
         }
         if (!$config instanceof GroupConfig || $config->getGroupId() <= 0) {
@@ -125,8 +127,8 @@ final class AccessPolicy
                     (int) $group->getEntityID(),
                     (bool) ($group->fields['is_recursive'] ?? false),
                 );
-        } catch (Throwable) {
-            Audit::event('configuration_check_failed');
+        } catch (Throwable $exception) {
+            Audit::event('configuration_check_failed', [], $exception);
             return false;
         }
     }
@@ -164,8 +166,8 @@ final class AccessPolicy
             $group = Group::getById(Input::positiveId($config['groups_id']));
             return $group instanceof Group
                 && self::appliesToEntity($group, (int) $form->getEntityID());
-        } catch (Throwable) {
-            Audit::event('question_configuration_failed');
+        } catch (Throwable $exception) {
+            Audit::event('question_configuration_failed', [], $exception);
             return false;
         }
     }

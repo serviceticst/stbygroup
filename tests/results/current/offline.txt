@@ -1,1 +1,1 @@
-OK 36 local checks with simulated GLPI 11 contracts; no real core, DB or HTTP.
+OK 45 local checks with simulated GLPI/Symfony contracts; no real core, database or HTTP.

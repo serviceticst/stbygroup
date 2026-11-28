@@ -1,6 +1,6 @@
 # Migração de identidade: stusuariosgrupo → stusersbygroup
 
-**Leia tudo antes de usar.** Procedimento para GLPI 11 já atualizado e funcional. Não é um procedimento de upgrade do core GLPI 11 para 12. Não execute em produção sem testar uma cópia restaurável do banco.
+**Leia tudo antes de usar.** Procedimento para GLPI 12 já atualizado e funcional. Não é um procedimento de upgrade do core GLPI 11 para 12. Não execute em produção sem testar uma cópia restaurável do banco.
 
 ## O que muda
 - `glpi_forms_questions.type`: classe exata `GlpiPlugin\Stusuariosgrupo\QuestionType\UserFromGroup` para `GlpiPlugin\Stusersbygroup\QuestionType\UserFromGroup`.
@@ -9,7 +9,7 @@
 - Backups externos de exportações JSON continuam intactos. Reexporte os formulários após migrar; exportações antigas contêm o tipo anterior e devem ser importadas com o plugin antigo em ambiente separado antes de remigrar/reexportar.
 
 ## Preparação e simulação
-1. Faça backup completo do banco e dos volumes de plugins/configuração/arquivos. Confirme restauração em ambiente separado. Guarde o pacote antigo 1.3.0 fora de qualquer diretório que o GLPI escaneie.
+1. Faça backup completo do banco e dos volumes de plugins/configuração/arquivos. Confirme restauração em ambiente separado. Guarde o pacote antigo 2.0.2 fora de qualquer diretório que o GLPI escaneie.
 2. Instale a pasta nova `stusersbygroup` lado a lado com a antiga. Durante a janela, restrinja acesso web/API e interrompa cron, workers e qualquer outro processo que escreva no banco. O modo de manutenção sozinho não interrompe todos esses processos.
 3. Habilite manutenção (`php bin/console maintenance:enable`). Desative o antigo (não desinstale), instale e ative o novo. Não abra nem salve formulários dependentes durante a transição; o core pode omitir tipos não registrados. Use CLI/local administrativo conforme a política do ambiente.
 4. Em um shell **como o usuário de serviço do GLPI**, crie uma pasta privada e persistente fora do webroot (ajuste caminho conforme seu ambiente). Exemplo Linux:

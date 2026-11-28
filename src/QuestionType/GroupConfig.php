@@ -18,11 +18,11 @@ final class GroupConfig implements JsonFieldInterface
     {
     }
 
-    public static function jsonDeserialize(array $data): self
+    public static function jsonDeserialize(mixed $data = []): static
     {
         // An invalid stored configuration stays unusable; it never becomes an
         // unrestricted query or a request to select a different group.
-        if (array_diff(array_keys($data), ['groups_id']) !== []) {
+        if (!is_array($data) || array_diff(array_keys($data), ['groups_id']) !== []) {
             return new self();
         }
         return new self(Input::positiveId($data['groups_id'] ?? null) ?? 0);

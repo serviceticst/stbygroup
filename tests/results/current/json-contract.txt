@@ -1,0 +1,18 @@
+OK accepted official: actual GroupConfig loaded, valid and invalid configuration checks passed.
+OK accepted explicit: actual GroupConfig loaded, valid and invalid configuration checks passed.
+OK accepted static: actual GroupConfig loaded, valid and invalid configuration checks passed.
+OK accepted nullable: actual GroupConfig loaded, valid and invalid configuration checks passed.
+OK accepted mixed: actual GroupConfig loaded, valid and invalid configuration checks passed.
+OK accepted untyped: actual GroupConfig loaded, valid and invalid configuration checks passed.
+OK accepted typed-serialize: actual GroupConfig loaded, valid and invalid configuration checks passed.
+OK accepted union-return: actual GroupConfig loaded, valid and invalid configuration checks passed.
+OK rejected wrong-input: extension signature changed: Glpi\DBAL\JsonFieldInterface::jsonDeserialize (detected: static public (string):self; reference: static public (array):self)
+OK rejected wrong-return: extension signature changed: Glpi\DBAL\JsonFieldInterface::jsonDeserialize (detected: static public (array):int; reference: static public (array):self)
+OK rejected non-static: extension signature changed: Glpi\DBAL\JsonFieldInterface::jsonDeserialize (detected: public (array):self; reference: static public (array):self)
+OK rejected reference: extension signature changed: Glpi\DBAL\JsonFieldInterface::jsonDeserialize (detected: static public (array&):self; reference: static public (array):self)
+OK rejected variadic: extension signature changed: Glpi\DBAL\JsonFieldInterface::jsonDeserialize (detected: static public (array...=):self; reference: static public (array):self)
+OK rejected extra-param: extension signature changed: Glpi\DBAL\JsonFieldInterface::jsonDeserialize (detected: static public (array,bool):self; reference: static public (array):self)
+OK rejected wrong-serialize: extension signature changed: Glpi\DBAL\JsonFieldInterface::jsonSerialize (detected: public ():string; reference: public ():)
+OK rejected new-method: new required abstract method: Glpi\DBAL\JsonFieldInterface::extraMethod
+OK rejected missing-factory: missing extension method: Glpi\DBAL\JsonFieldInterface::jsonDeserialize
+OK rejected missing-parent: extension signature changed: Glpi\DBAL\JsonFieldInterface::jsonDeserialize (detected: static public (array):self; reference: static public (array):self); extension signature changed: Glpi\DBAL\JsonFieldInterface::jsonSerialize (detected: public ():array; reference: public ():)

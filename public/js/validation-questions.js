@@ -120,17 +120,12 @@
         const controller = new AbortController();
         const timer = window.setTimeout(() => controller.abort(), 15000);
         try {
-            const token = document.querySelector('meta[property="glpi:csrf_token"]')?.content;
-            if (!token) {
-                throw new Error('Missing native CSRF token.');
-            }
             const response = await fetch(endpoint.href, {
                 method: 'POST',
                 credentials: 'same-origin',
                 cache: 'no-store',
                 headers: {
                     'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8',
-                    'X-Glpi-Csrf-Token': token,
                     'X-Requested-With': 'XMLHttpRequest',
                 },
                 body: new URLSearchParams({
@@ -246,7 +241,7 @@
             return;
         }
         // Native editor URL is supplied by Form::getFormURL() in both GLPI
-        // 11.0.8 and 11.0.13. Do not observe unrelated pages globally.
+        // GLPI 12.0.2 source. Do not observe unrelated pages globally.
         if (!window.location.pathname.endsWith('/front/form/form.form.php')
             && !document.getElementById('glpi-destinations-accordion')) {
             return;

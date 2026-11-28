@@ -35,7 +35,7 @@ final class MigrateIdentityCommand extends AbstractCommand
             }
             if ($path !== null) { self::validatePath($path); }
             if (!$apply && !$rollback) {
-                $plan = IdentityMigration::plan($this->db);
+                $plan = IdentityMigration::plan($this->getDb());
                 $questions = $answers = $references = 0;
                 foreach ($plan['rows'] as $row) {
                     if ($row['table'] === 'glpi_forms_questions') { ++$questions; }
@@ -58,7 +58,7 @@ final class MigrateIdentityCommand extends AbstractCommand
                 throw new RuntimeException(__('Use a private, regular plan file with permissions 600.', 'stusersbygroup'));
             }
             $plan = json_decode((string) file_get_contents($path), true, 512, JSON_THROW_ON_ERROR);
-            $count = IdentityMigration::execute($this->db, $plan, (bool) $rollback);
+            $count = IdentityMigration::execute($this->getDb(), $plan, (bool) $rollback);
             $output->writeln(sprintf(__('Committed %d changed rows. Clear the GLPI cache and verify the forms before reopening access.', 'stusersbygroup'), $count), OutputInterface::OUTPUT_RAW);
             return self::SUCCESS;
         } catch (\Throwable $e) {

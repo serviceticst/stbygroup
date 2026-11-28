@@ -127,9 +127,9 @@ final class DestinationGuard
                     ? json_encode($config, JSON_THROW_ON_ERROR)
                     : $config;
             }
-        } catch (Throwable) {
+        } catch (Throwable $exception) {
             $item->input = false;
-            Audit::event('validation_configuration_rejected');
+            Audit::event('validation_configuration_rejected', [], $exception instanceof DomainException ? null : $exception);
             Session::addMessageAfterRedirect(
                 htmlescape(__(
                     'Unable to save approval steps. Select questions from this form and check your edit permission.',

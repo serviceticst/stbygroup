@@ -17,6 +17,7 @@ use Glpi\Security\Attribute\SecurityStrategy;
 use GlpiPlugin\Stusersbygroup\Audit;
 use GlpiPlugin\Stusersbygroup\Compatibility;
 use GlpiPlugin\Stusersbygroup\Input;
+use GlpiPlugin\Stusersbygroup\RequestGuard;
 use GlpiPlugin\Stusersbygroup\QuestionType\UserFromGroup;
 use GlpiPlugin\Stusersbygroup\Validation\QuestionReferences;
 use Plugin;
@@ -42,8 +43,7 @@ final class ValidationQuestionsController extends AbstractController
             return $this->error(__('You do not have permission to edit this form.', 'stusersbygroup'), 403);
         }
 
-        $token = $request->headers->get('X-Glpi-Csrf-Token');
-        if (!is_string($token) || strlen($token) > 128 || !Session::validateCSRF(['_glpi_csrf_token' => $token], true)) {
+        if (!RequestGuard::allowsAjax($request)) {
             return $this->error(__('Your session has expired. Reload the form.', 'stusersbygroup'), 403);
         }
         $data = $request->request->all();
@@ -95,8 +95,8 @@ final class ValidationQuestionsController extends AbstractController
         } catch (DomainException) {
             Audit::event('validation_editor_denied', ['form_id' => $formId]);
             return $this->error(__('You do not have permission to edit this form.', 'stusersbygroup'), 403);
-        } catch (Throwable) {
-            Audit::event('validation_editor_failed', ['form_id' => $formId]);
+        } catch (Throwable $exception) {
+            Audit::event('validation_editor_failed', ['form_id' => $formId], $exception);
             return $this->error(__('Unable to load approval questions. Reload the page before saving.', 'stusersbygroup'), 503);
         }
     }

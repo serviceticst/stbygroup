@@ -26,9 +26,10 @@ use GlpiPlugin\Stusersbygroup\Audit;
 use GlpiPlugin\Stusersbygroup\Condition\UserConditionHandler;
 use GlpiPlugin\Stusersbygroup\Input;
 use GlpiPlugin\Stusersbygroup\UserRepository;
+use DomainException;
 use Group;
 use InvalidArgumentException;
-use Plugin;
+use GlpiPlugin\Stusersbygroup\PluginUrl;
 use RuntimeException;
 use Session;
 use Throwable;
@@ -102,8 +103,8 @@ abstract class UserFromGroupImplementation extends AbstractQuestionType implemen
             try {
                 $config = $question->getExtraDataConfig();
                 $groupEntityId = (int) $question->getForm()->getEntityID();
-            } catch (Throwable) {
-                Audit::event('question_unavailable', ['question_id' => (int) $question->getID()]);
+            } catch (Throwable $exception) {
+                Audit::event('question_unavailable', ['question_id' => (int) $question->getID()], $exception);
             }
         }
 
@@ -140,8 +141,10 @@ abstract class UserFromGroupImplementation extends AbstractQuestionType implemen
             $context = AccessPolicy::forQuestion($question, true, $urlParameters);
             $formId = (int) $context->form->getID();
             $available = true;
-        } catch (Throwable) {
-            // The respondent sees a generic message, without group details.
+        } catch (DomainException) {
+            // Expected denial: AccessPolicy already logged it.
+        } catch (Throwable $exception) {
+            Audit::event('render_access_failed', ['question_id' => (int) $question->getID()], $exception);
         }
 
         return TemplateRenderer::getInstance()->render(
@@ -153,7 +156,7 @@ abstract class UserFromGroupImplementation extends AbstractQuestionType implemen
                 'form_id' => $formId,
                 'question_id' => (int) $question->getID(),
                 'available' => $available,
-                'users_url' => Plugin::getWebDir('stusersbygroup') . '/lookup',
+                'users_url' => PluginUrl::userLookup(),
                 'error_message' => __(
                     'Unable to make this selection available. Check form access and group configuration.',
                     'stusersbygroup'
@@ -167,8 +170,8 @@ abstract class UserFromGroupImplementation extends AbstractQuestionType implemen
         $result = new ValidationResult();
         try {
             $this->resolveSubmittedAnswer($question, $answer);
-        } catch (Throwable) {
-            Audit::event('answer_rejected', ['question_id' => (int) $question->getID()]);
+        } catch (Throwable $exception) {
+            Audit::event('answer_rejected', ['question_id' => (int) $question->getID()], $exception instanceof DomainException || $exception instanceof InvalidArgumentException ? null : $exception);
             $result->addError($question, $this->invalidSelectionMessage());
         }
 
@@ -181,9 +184,9 @@ abstract class UserFromGroupImplementation extends AbstractQuestionType implemen
             // GLPI skips type validation for some empty() values. This second
             // check also runs inside the answer transaction before persistence.
             return $this->resolveSubmittedAnswer($question, $answer);
-        } catch (Throwable) {
-            Audit::event('answer_rejected', ['question_id' => (int) $question->getID()]);
-            Session::addMessageAfterRedirect($this->invalidSelectionMessage(), false, ERROR);
+        } catch (Throwable $exception) {
+            Audit::event('answer_rejected', ['question_id' => (int) $question->getID()], $exception instanceof DomainException || $exception instanceof InvalidArgumentException ? null : $exception);
+            Session::addMessageAfterRedirect(htmlescape($this->invalidSelectionMessage()), false, ERROR);
             throw new RuntimeException(__('ST Users by Group: invalid or unavailable selection.', 'stusersbygroup'));
         }
     }

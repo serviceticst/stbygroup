@@ -1,4 +1,4 @@
-# ST Users by Group — 1.0.0 / GLPI 11
+# ST Users by Group — 2.0.0 / GLPI 12
 
 **Service TIC Soluções Tecnológicas** · GPL-3.0-or-later  
 Diretório: `stusersbygroup` · Namespace: `GlpiPlugin\Stusersbygroup`  
@@ -8,8 +8,8 @@ Nome sugerido do repositório: `st-users-by-group` (nenhum repositório remoto f
 Pergunta de formulário nativo para selecionar um usuário integrante direto e elegível do grupo configurado. Integração com condições, destinos e etapas de aprovação nativas. Preserva os filtros de acesso, perfil e entidade, a pesquisa, a validação no servidor, CSRF, a clonagem e a importação/exportação da base anterior.
 
 ## Requisitos
-- GLPI 11.x estável, contratos verificados em tempo de execução; referência 11.0.13.
-- PHP 8.2 ou superior, conforme os requisitos do GLPI.
+- GLPI 12.x estável, contratos verificados em tempo de execução; referência 12.0.2.
+- PHP 8.3 ou superior, conforme os requisitos do GLPI.
 - Não requer tabelas novas, alterações no core ou dependências adicionais.
 
 ## Idiomas
@@ -29,4 +29,4 @@ O GLPI carrega os catálogos Gettext (`locales/*.mo`) conforme a preferência do
 - Segurança: [SECURITY.md](SECURITY.md).
 - Arquitetura: [ARCHITECTURE.md](ARCHITECTURE.md).
 
-A versão 1.0.0 é a primeira versão com a nova identidade para GLPI 11, derivada do antigo ST Usuários por Grupo 1.3.0. A numeração foi reorganizada, não revertida. Não instale a distribuição de GLPI 12 neste ambiente.
+A versão 2.0.0 é a primeira versão com a nova identidade para GLPI 12, derivada do antigo ST Usuários por Grupo 2.0.2. A numeração foi reorganizada, não revertida. Não instale a distribuição de GLPI 11 neste ambiente.
