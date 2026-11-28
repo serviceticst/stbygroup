@@ -1,0 +1,37 @@
+{
+  "version": "11.0.8",
+  "checks": [
+    {
+      "name": "new_question_custom_type_selected",
+      "passed": true
+    },
+    {
+      "name": "new_question_group_select2_initialized",
+      "passed": true,
+      "detail": "form-select select2-hidden-accessible"
+    },
+    {
+      "name": "new_question_group_selected",
+      "passed": true
+    },
+    {
+      "name": "new_question_saved_reopened",
+      "passed": true
+    },
+    {
+      "name": "new_question_group_persisted",
+      "passed": true
+    },
+    {
+      "name": "new_question_cleaned_up",
+      "passed": true
+    },
+    {
+      "name": "no_javascript_runtime_errors",
+      "passed": true,
+      "detail": []
+    }
+  ],
+  "errors": [],
+  "success": true
+}

@@ -1,0 +1,97 @@
+{# ST Users by Group — Service TIC. SPDX-License-Identifier: GPL-3.0-or-later #}
+{% set status_id = field_id ~ '_status' %}
+<div class="stusersbygroup-field">
+    {% if available %}
+        <select id="{{ field_id }}" name="{{ field_name }}" class="form-select"
+                aria-label="{{ field_label|default(question.getName()) }}" aria-describedby="{{ status_id }}"
+                {% if is_condition|default(false) %}data-glpi-conditions-editor-value=""{% endif %}
+                aria-required="{{ not (is_condition|default(false)) and question.fields.is_mandatory ? 'true' : 'false' }}">
+            <option value=""></option>
+            {% if initial_user|default(null) is not null %}
+                <option value="{{ initial_user.id }}" selected>{{ initial_user.text }}</option>
+            {% endif %}
+        </select>
+        <div id="{{ status_id }}" class="form-text text-body" role="status" aria-live="polite"></div>
+        <noscript>{{ __('Enable JavaScript to search for users.', 'stusersbygroup') }}</noscript>
+        <script>
+        $(function () {
+            const field = document.getElementById('{{ field_id|e('js') }}');
+            const status = document.getElementById('{{ status_id|e('js') }}');
+            const $field = $(field);
+            if (!field || $field.hasClass('select2-hidden-accessible')) {
+                return;
+            }
+            const texts = {
+                placeholder: '{{ __('Select a user.', 'stusersbygroup')|e('js') }}',
+                long: '{{ __('Use at most 100 characters.', 'stusersbygroup')|e('js') }}',
+                empty: '{{ __('No eligible users found in this group.', 'stusersbygroup')|e('js') }}',
+                loading: '{{ __('Loading users…', 'stusersbygroup')|e('js') }}',
+                loadingMore: '{{ __('Loading more results...', 'stusersbygroup')|e('js') }}',
+                failed: '{{ __('Unable to load users.', 'stusersbygroup')|e('js') }}'
+            };
+            $field.select2({
+                width: '100%',
+                dropdownAutoWidth: true,
+                dropdownParent: $field.closest('div.modal, div.offcanvas, body'),
+                allowClear: true,
+                placeholder: texts.placeholder,
+                minimumInputLength: 0,
+                maximumInputLength: 100,
+                // Both text and title are set through DOM APIs: names/emails
+                // are data, never HTML. Select2 also uses title on its option.
+                templateResult: function (item) {
+                    return $('<span>').text(item.text || '').attr('title', item.title || '');
+                },
+                templateSelection: function (item) {
+                    return $('<span>').text(item.text || '').attr('title', item.title || '');
+                },
+                language: {
+                    inputTooLong: () => texts.long,
+                    noResults: () => texts.empty,
+                    errorLoading: () => texts.failed,
+                    searching: () => texts.loading,
+                    loadingMore: () => texts.loadingMore
+                },
+                ajax: {
+                    url: '{{ users_url|e('js') }}',
+                    type: 'POST',
+                    dataType: 'json',
+                    delay: 300,
+                    timeout: 10000,
+                    cache: false,
+                    data: function (params) {
+                        return {
+                            form_id: {{ form_id }},
+                            question_id: {{ question_id }},
+                            term: params.term || '',
+                            page: params.page || 1
+                        };
+                    },
+                    transport: function (params, success, failure) {
+                        const firstPage = Number(params.data.page) === 1;
+                        status.textContent = firstPage ? texts.loading : texts.loadingMore;
+                        // GLPI 12 checks native browser request metadata; no legacy token.
+                        params.headers = {...params.headers, 'X-Requested-With': 'XMLHttpRequest'};
+                        const request = $.ajax(params);
+                        request.done(function (data) {
+                            status.textContent = firstPage && data.results.length === 0 ? texts.empty : '';
+                            success(data);
+                        });
+                        request.fail(function (xhr, state) {
+                            if (state === 'abort') {
+                                return;
+                            }
+                            status.textContent = xhr.responseJSON && typeof xhr.responseJSON.error === 'string'
+                                ? xhr.responseJSON.error : texts.failed;
+                            failure(xhr);
+                        });
+                        return request;
+                    }
+                }
+            });
+        });
+        </script>
+    {% else %}
+        <div class="alert alert-warning mb-0" role="alert">{{ error_message }}</div>
+    {% endif %}
+</div>

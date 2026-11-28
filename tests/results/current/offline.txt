@@ -1,0 +1,1 @@
+OK 45 local checks with simulated GLPI/Symfony contracts; no real core, database or HTTP.

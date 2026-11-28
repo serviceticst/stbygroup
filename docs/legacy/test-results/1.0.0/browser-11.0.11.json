@@ -1,0 +1,167 @@
+{
+  "version": "11.0.11",
+  "checks": [
+    {
+      "name": "editor_custom_category_present",
+      "passed": true
+    },
+    {
+      "name": "editor_saved_group_present",
+      "passed": true
+    },
+    {
+      "name": "editor_group_selection_Alternativo",
+      "passed": true
+    },
+    {
+      "name": "editor_group_save_reopen_Alternativo",
+      "passed": true
+    },
+    {
+      "name": "editor_group_selection_Suporte",
+      "passed": true
+    },
+    {
+      "name": "editor_group_save_reopen_Suporte",
+      "passed": true
+    },
+    {
+      "name": "native_question_type_preserved",
+      "passed": true
+    },
+    {
+      "name": "two_custom_fields_rendered",
+      "passed": true
+    },
+    {
+      "name": "mandatory_empty_rejected_before_submit",
+      "passed": true
+    },
+    {
+      "name": "authenticated_get_is_405",
+      "passed": true,
+      "detail": 405
+    },
+    {
+      "name": "kernel_rejects_missing_csrf",
+      "passed": true,
+      "detail": 403
+    },
+    {
+      "name": "authenticated_lookup_is_json_200",
+      "passed": true,
+      "detail": 200
+    },
+    {
+      "name": "native_submit_rejects_outsider",
+      "passed": true,
+      "detail": 500
+    },
+    {
+      "name": "native_submit_rejects_array",
+      "passed": true,
+      "detail": 500
+    },
+    {
+      "name": "native_submit_rejects_zero",
+      "passed": true,
+      "detail": 500
+    },
+    {
+      "name": "ui_search_excludes_nonmember",
+      "passed": true
+    },
+    {
+      "name": "ui_search_includes_only_member",
+      "passed": true
+    },
+    {
+      "name": "ui_selected_correct_user_id",
+      "passed": true
+    },
+    {
+      "name": "native_browser_submit_200",
+      "passed": true,
+      "detail": {
+        "links_to_created_items": [
+          "<a href=\"/front/ticket.form.php?id=1\" data-bs-toggle=\"tooltip\" data-bs-placement=\"bottom\" title=\"STUG UI - Seleção de colaborador\">STUG UI - Seleção de colaborador</a>"
+        ]
+      }
+    },
+    {
+      "name": "answer_and_ticket_persisted",
+      "passed": true,
+      "detail": {
+        "before": [
+          0,
+          0
+        ],
+        "after": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "answer_preserves_user_reference",
+      "passed": true
+    },
+    {
+      "name": "ticket_description_contains_answer_and_native_text",
+      "passed": true
+    },
+    {
+      "name": "no_javascript_runtime_errors",
+      "passed": true,
+      "detail": []
+    }
+  ],
+  "errors": [],
+  "http": [
+    {
+      "get": {
+        "method": "GET",
+        "csrf": true,
+        "status": 405,
+        "body": "{\"results\":[],\"pagination\":{\"more\":false},\"error\":\"M\\u00e9todo n\\u00e3o permitido.\"}"
+      },
+      "missingCsrf": {
+        "method": "POST",
+        "csrf": false,
+        "status": 403,
+        "body": "\n<div class=\"card\">\n    <div class=\"card-body\">\n        <div role=\"alert\" class=\"alert alert-danger alert-important\">\n            <div class=\"d-flex\">\n                <div class=\"me-2\">\n                    <i class=\"ti ti-alert-triangle fs-2x\"></i>\n "
+      },
+      "valid": {
+        "method": "POST",
+        "csrf": true,
+        "status": 200,
+        "body": "{\"results\":[{\"id\":\"89\",\"text\":\"STUG Teste Alice (#89)\"}],\"pagination\":{\"more\":false}}"
+      }
+    },
+    {
+      "kind": "outsider",
+      "status": 500,
+      "body": "{\"errors\":[]}"
+    },
+    {
+      "kind": "array",
+      "status": 500,
+      "body": "{\"errors\":[]}"
+    },
+    {
+      "kind": "zero",
+      "status": 500,
+      "body": "{\"errors\":[]}"
+    },
+    {
+      "kind": "positive",
+      "status": 200,
+      "body": {
+        "links_to_created_items": [
+          "<a href=\"/front/ticket.form.php?id=1\" data-bs-toggle=\"tooltip\" data-bs-placement=\"bottom\" title=\"STUG UI - Seleção de colaborador\">STUG UI - Seleção de colaborador</a>"
+        ]
+      }
+    }
+  ],
+  "success": true
+}

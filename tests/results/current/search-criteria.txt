@@ -1,0 +1,1 @@
+OK 106 search criteria checks (real GLPI query compiler; no database execution).

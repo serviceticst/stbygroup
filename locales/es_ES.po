@@ -1,0 +1,501 @@
+# Spanish (Spain) translations for ST Users by Group.
+# Copyright (C) 2026 Service TIC Soluções Tecnológicas
+# This file is distributed under the same license as the ST Users by Group project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: ST Users by Group 1.0.0\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-11-28 20:12+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: es_ES\n"
+"Language-Team: es_ES <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: src/Console/DiagnoseCommand.php:46
+#, python-format
+msgid "%d questions in %d forms."
+msgstr "%d preguntas en %d formularios."
+
+#: src/Console/MigrateIdentityCommand.php:20
+msgid "Absolute path to the private migration plan file."
+msgstr "Ruta absoluta del archivo privado del plan de migración."
+
+#: templates/question_admin.html.twig:6 templates/question_admin.html.twig:14
+msgid "Allowed group"
+msgstr "Grupo permitido"
+
+#: src/IdentityMigration.php:122
+msgid "An answer set contains both plugin identities; manual review is required."
+msgstr "Un conjunto de respuestas contiene ambas identidades del complemento; se requiere revisión manual."
+
+#: src/QuestionContext.php:30
+msgid "An explicit non-empty entity scope is required."
+msgstr "Se requiere un ámbito de entidades explícito y no vacío."
+
+#: src/QuestionType/UserFromGroupImplementation.php:201
+msgid "Answer unavailable."
+msgstr "Respuesta no disponible."
+
+#: src/Console/MigrateIdentityCommand.php:22
+msgid "Apply a previously generated plan."
+msgstr "Aplica un plan generado previamente."
+
+#: public/js/validation-questions.js:144
+msgid "Approval choices were not loaded."
+msgstr "No se cargaron las opciones de aprobación."
+
+#: hook.php:23
+msgid ""
+"Before deactivating ST Users by Group, take dependent forms out of use. Plugin questions may be "
+"omitted while it is inactive."
+msgstr ""
+"Antes de desactivar ST Usuarios por grupo, retire de uso los formularios dependientes. Las "
+"preguntas del complemento pueden omitirse mientras esté inactivo."
+
+#: src/Console/DiagnoseCommand.php:20
+msgid "Check ST Users by Group and list dependent forms without changing records."
+msgstr "Comprueba ST Usuarios por grupo y enumera los formularios dependientes sin modificar registros."
+
+#: src/Console/MigrateIdentityCommand.php:62
+#, python-format
+msgid "Committed %d changed rows. Clear the GLPI cache and verify the forms before reopening access."
+msgstr ""
+"Se confirmaron %d registros modificados. Borre la caché de GLPI y verifique los formularios antes"
+" de reabrir el acceso."
+
+#: src/Console/MigrateIdentityCommand.php:24
+msgid "Confirm database backup and stopped web, API and background writers."
+msgstr ""
+"Confirma la copia de seguridad de la base de datos y la detención de las escrituras web, API y "
+"tareas en segundo plano."
+
+#: src/Validation/DestinationGuard.php:107
+msgid "Custom question belongs to another form."
+msgstr "La pregunta personalizada pertenece a otro formulario."
+
+#: src/Validation/DestinationGuard.php:76
+msgid "Custom question changed while validating the destination."
+msgstr "La pregunta personalizada cambió durante la validación del destino."
+
+#: src/Validation/DestinationGuard.php:87
+msgid "Destination form is not editable."
+msgstr "El formulario de destino no se puede editar."
+
+#: src/Controller/ValidationQuestionsController.php:64
+msgid "Destination is not editable."
+msgstr "El destino no se puede editar."
+
+#: src/Console/MigrateIdentityCommand.php:44
+#, python-format
+msgid ""
+"Dry run: %d questions, %d historical answer sets, %d historical type references. No database "
+"writes."
+msgstr ""
+"Simulación: %d preguntas, %d conjuntos de respuestas históricos, %d referencias históricas de "
+"tipo. Sin escrituras en la base de datos."
+
+#: src/IdentityMigration.php:139
+msgid "Enable GLPI maintenance mode before writing."
+msgstr "Active el modo de mantenimiento de GLPI antes de escribir."
+
+#: templates/question_enduser.html.twig:15
+msgid "Enable JavaScript to search for users."
+msgstr "Active JavaScript para buscar usuarios."
+
+#: src/Console/DiagnoseCommand.php:49
+#, python-format
+msgid "Form #%d (%s), question #%d (%s), group #%d: %s. Active=%d, deleted=%d."
+msgstr "Formulario #%d (%s), pregunta #%d (%s), grupo #%d: %s. Activo=%d, papelera=%d."
+
+#: src/Validation/QuestionReferences.php:28 src/Validation/QuestionReferences.php:32
+msgid "Invalid destination configuration."
+msgstr "Configuración de destino no válida."
+
+#: src/QuestionContext.php:34
+msgid "Invalid entity scope."
+msgstr "Ámbito de entidades no válido."
+
+#: src/QuestionType/UserFromGroupImplementation.php:84
+msgid "Invalid group configuration."
+msgstr "Configuración de grupo no válida."
+
+#: src/Validation/DestinationGuard.php:116
+msgid "Invalid native clone mapping."
+msgstr "Asignación nativa de clonación no válida."
+
+#: src/Controller/UserLookupController.php:76
+msgid "Invalid question binding."
+msgstr "Vinculación de pregunta no válida."
+
+#: src/Controller/UserLookupController.php:59 src/Controller/UserLookupController.php:70
+#: src/Controller/ValidationQuestionsController.php:53
+msgid "Invalid search parameters."
+msgstr "Parámetros de búsqueda no válidos."
+
+#: src/UserRepository.php:56 src/UserRepository.php:61
+msgid "Invalid search. Use up to 100 characters and refine the name searched."
+msgstr "Búsqueda no válida. Use hasta 100 caracteres y refine el nombre buscado."
+
+#: src/Validation/QuestionReferences.php:92
+msgid "Invalid stored validation question references."
+msgstr "Referencias de preguntas de validación almacenadas no válidas."
+
+#: src/Validation/QuestionReferences.php:81
+msgid "Invalid stored validation strategies."
+msgstr "Estrategias de validación almacenadas no válidas."
+
+#: src/Validation/QuestionReferences.php:85
+msgid "Invalid stored validation strategy."
+msgstr "Estrategia de validación almacenada no válida."
+
+#: src/Validation/QuestionReferences.php:53
+msgid "Invalid validation configuration."
+msgstr "Configuración de validación no válida."
+
+#: src/Validation/QuestionReferences.php:72
+msgid "Invalid validation question references."
+msgstr "Referencias de preguntas de validación no válidas."
+
+#: src/Validation/QuestionReferences.php:60
+msgid "Invalid validation strategies."
+msgstr "Estrategias de validación no válidas."
+
+#: src/Validation/QuestionReferences.php:68
+msgid "Invalid validation strategy."
+msgstr "Estrategia de validación no válida."
+
+#: src/Console/DiagnoseCommand.php:21
+msgid "JSON output for archiving."
+msgstr "Salida JSON para archivado."
+
+#: src/Console/DiagnoseCommand.php:22
+msgid "Limit inspection to one form."
+msgstr "Limita la inspección a un formulario."
+
+#: public/js/validation-questions.js:182
+msgid "Loading approval questions..."
+msgstr "Cargando preguntas de aprobación..."
+
+#: templates/question_enduser.html.twig:29
+msgid "Loading more results..."
+msgstr "Cargando más resultados..."
+
+#: templates/question_enduser.html.twig:28
+msgid "Loading users…"
+msgstr "Cargando usuarios…"
+
+#: src/Validation/DestinationGuard.php:72
+msgid "Malformed custom question reference."
+msgstr "Referencia de pregunta personalizada no válida."
+
+#: src/Controller/UserLookupController.php:35 src/Controller/ValidationQuestionsController.php:37
+msgid "Method not allowed."
+msgstr "Método no permitido."
+
+#: src/Console/MigrateIdentityCommand.php:66
+msgid "Migration failed. Review server logs and keep maintenance mode enabled."
+msgstr ""
+"La migración falló. Revise los registros del servidor y mantenga activado el modo de "
+"mantenimiento."
+
+#: src/IdentityMigration.php:154 src/IdentityMigration.php:164 src/IdentityMigration.php:167
+#: src/IdentityMigration.php:174 src/IdentityMigration.php:180 src/IdentityMigration.php:189
+#: src/IdentityMigration.php:193 src/IdentityMigration.php:200
+msgid "Migration plan is stale or invalid; no changes committed."
+msgstr "El plan de migración está desactualizado o no es válido; no se confirmaron cambios."
+
+#: src/IdentityMigration.php:125
+msgid "Migration plan is too large."
+msgstr "El plan de migración es demasiado grande."
+
+#: src/IdentityMigration.php:145
+msgid "Migration requires transactional InnoDB tables."
+msgstr "La migración requiere tablas transaccionales InnoDB."
+
+#: src/IdentityMigration.php:205 src/IdentityMigration.php:209
+msgid "Migration write verification failed; no changes committed."
+msgstr "Falló la verificación de escritura de la migración; no se confirmaron cambios."
+
+#: src/Console/DiagnoseCommand.php:39 src/Console/DiagnoseCommand.php:40
+msgid "NO"
+msgstr "NO"
+
+#: templates/question_enduser.html.twig:27
+msgid "No eligible users found in this group."
+msgstr "No se encontraron usuarios aptos en este grupo."
+
+#: src/Validation/DestinationGuard.php:93
+msgid "Original destination form is not editable."
+msgstr "El formulario de destino original no se puede editar."
+
+#: src/Compatibility.php:110
+msgid "PHP below 8.2"
+msgstr "PHP inferior a 8.2"
+
+#: src/Console/MigrateIdentityCommand.php:19
+msgid "Plan, apply or roll back the old plugin identity migration."
+msgstr "Planifica, aplica o revierte la migración de la identidad anterior del complemento."
+
+#: src/Console/MigrateIdentityCommand.php:53
+msgid "Private migration plan saved."
+msgstr "Plan privado de migración guardado."
+
+#: src/Console/DiagnoseCommand.php:29
+msgid "Provide a positive integer ID in --form-id."
+msgstr "Indique un ID entero positivo en --form-id."
+
+#: src/Console/DiagnoseCommand.php:52
+msgid "REVIEW configuration"
+msgstr "REVISAR configuración"
+
+#: src/Console/DiagnoseCommand.php:44
+msgid "Requirement: "
+msgstr "Requisito: "
+
+#: src/Console/MigrateIdentityCommand.php:23
+msgid "Roll back the exact records in the applied plan."
+msgstr "Revierte exactamente los registros del plan aplicado."
+
+#: setup.php:50 src/Diagnostics.php:89 src/QuestionType/Category.php:18
+msgid "ST Users by Group"
+msgstr "ST Usuarios por grupo"
+
+#: setup.php:72
+#, python-format
+msgid "ST Users by Group %s: stable GLPI 11 and PHP 8.2+ required. Incompatible requirement: %s."
+msgstr "ST Usuarios por grupo %s: se requiere GLPI 11 estable y PHP 8.2+. Requisito incompatible: %s."
+
+#: src/QuestionType/UserFromGroupImplementation.php:240
+msgid "ST Users by Group: configured group is unavailable for export."
+msgstr "ST Usuarios por grupo: el grupo configurado no está disponible para exportar."
+
+#: src/QuestionType/UserFromGroupImplementation.php:258
+msgid "ST Users by Group: invalid imported group reference."
+msgstr "ST Usuarios por grupo: referencia de grupo importada no válida."
+
+#: src/QuestionType/UserFromGroupImplementation.php:187
+msgid "ST Users by Group: invalid or unavailable selection."
+msgstr "ST Usuarios por grupo: selección no válida o no disponible."
+
+#: src/QuestionType/UserFromGroupImplementation.php:300
+msgid "ST Users by Group: invalid selection format."
+msgstr "ST Usuarios por grupo: formato de selección no válido."
+
+#: src/QuestionType/UserFromGroupImplementation.php:291
+msgid "ST Users by Group: missing mandatory selection."
+msgstr "ST Usuarios por grupo: falta una selección obligatoria."
+
+#: src/QuestionType/UserFromGroupImplementation.php:305
+msgid "ST Users by Group: unavailable selection."
+msgstr "ST Usuarios por grupo: selección no disponible."
+
+#: src/QuestionType/UserFromGroupImplementation.php:263
+msgid "ST Users by Group: unresolved imported group reference."
+msgstr "ST Usuarios por grupo: referencia de grupo importada sin resolver."
+
+#: src/Condition/UserConditionHandler.php:45
+msgid "Save the question and check form and group access to configure this condition."
+msgstr "Guarde la pregunta y compruebe el acceso al formulario y al grupo para configurar esta condición."
+
+#: templates/question_enduser.html.twig:25
+msgid "Select a user."
+msgstr "Seleccione un usuario."
+
+#: src/Console/MigrateIdentityCommand.php:34
+msgid "Select one write mode, provide a plan file and confirm backup and offline operation."
+msgstr ""
+"Seleccione un modo de escritura, proporcione un archivo de plan y confirme la copia de seguridad "
+"y la operación sin conexión."
+
+#: src/Condition/UserConditionHandler.php:82
+msgid "Selection unavailable."
+msgstr "Selección no disponible."
+
+#: src/Console/MigrateIdentityCommand.php:21
+msgid "Simulate without database writes (default)."
+msgstr "Simula sin escribir en la base de datos (predeterminado)."
+
+#: src/QuestionType/UserFromGroupImplementation.php:121
+msgid "Single selection, eligible direct group members only. No default value."
+msgstr "Selección única, solo miembros directos aptos del grupo. Sin valor predeterminado."
+
+#: src/Console/DiagnoseCommand.php:38
+#, python-format
+msgid "Supported version: %s / Question registered: %s / Invalid configurations: %d"
+msgstr "Versión admitida: %s / Pregunta registrada: %s / Configuraciones no válidas: %d"
+
+#: src/Diagnostics.php:101
+msgid ""
+"Take dependent forms out of use before deactivating or removing the plugin. GLPI may omit "
+"questions of unavailable types."
+msgstr ""
+"Retire de uso los formularios dependientes antes de desactivar o eliminar el complemento. GLPI "
+"puede omitir preguntas de tipos no disponibles."
+
+#: src/AccessPolicy.php:304
+msgid "The configured group is unavailable."
+msgstr "El grupo configurado no está disponible."
+
+#: src/QuestionType/UserFromGroupImplementation.php:317
+msgid ""
+"The selected user is unavailable or not allowed for this question. Update the selection; if the "
+"problem persists, contact the administrator."
+msgstr ""
+"El usuario seleccionado no está disponible o no está permitido en esta pregunta. Actualice la "
+"selección; si el problema persiste, contacte con el administrador."
+
+#: src/Controller/UserLookupController.php:52
+msgid "Too many searches. Wait one minute and try again."
+msgstr "Demasiadas búsquedas. Espere un minuto e inténtelo de nuevo."
+
+#: src/Console/MigrateIdentityCommand.php:49 src/Console/MigrateIdentityCommand.php:51
+msgid "Unable to create a new private plan file."
+msgstr "No se pudo crear un nuevo archivo privado de plan."
+
+#: public/js/validation-questions.js:166 src/Controller/ValidationQuestionsController.php:100
+msgid "Unable to load approval questions. Reload the page before saving."
+msgstr "No se pudieron cargar las preguntas de aprobación. Recargue la página antes de guardar."
+
+#: templates/question_enduser.html.twig:30
+msgid "Unable to load users."
+msgstr "No se pudieron cargar los usuarios."
+
+#: src/Controller/UserLookupController.php:90
+msgid "Unable to load users. Try again."
+msgstr "No se pudieron cargar los usuarios. Inténtelo de nuevo."
+
+#: src/QuestionType/UserFromGroupImplementation.php:157
+msgid "Unable to make this selection available. Check form access and group configuration."
+msgstr ""
+"No se pudo habilitar esta selección. Compruebe el acceso al formulario y la configuración del "
+"grupo."
+
+#: src/IdentityMigration.php:21 src/IdentityMigration.php:48
+msgid "Unexpected answer-set JSON format."
+msgstr "Formato JSON inesperado del conjunto de respuestas."
+
+#: src/IdentityMigration.php:97
+msgid "Unexpected migration database schema."
+msgstr "Esquema de base de datos inesperado para la migración."
+
+#: src/Console/MigrateIdentityCommand.php:30
+msgid "Unsupported GLPI environment."
+msgstr "Entorno GLPI no compatible."
+
+#: src/Controller/ValidationQuestionsController.php:68
+msgid "Unsupported approval configuration."
+msgstr "Configuración de aprobación no compatible."
+
+#: src/IdentityMigration.php:135
+msgid "Use CLI on the primary database with only the new plugin active."
+msgstr "Utilice la CLI en la base de datos primaria con solo el nuevo complemento activo."
+
+#: src/Console/MigrateIdentityCommand.php:79
+msgid "Use a private directory with permissions 700 outside the GLPI root."
+msgstr "Utilice un directorio privado con permisos 700 fuera de la raíz de GLPI."
+
+#: src/Console/MigrateIdentityCommand.php:58
+msgid "Use a private, regular plan file with permissions 600."
+msgstr "Utilice un archivo de plan privado y normal con permisos 600."
+
+#: templates/question_enduser.html.twig:26
+msgid "Use at most 100 characters."
+msgstr "Use un máximo de 100 caracteres."
+
+#: src/UserRepository.php:129
+msgid "User"
+msgstr "Usuario"
+
+#: src/QuestionType/UserFromGroupImplementation.php:210
+#, python-format
+msgid "User #%d"
+msgstr "Usuario #%d"
+
+#: src/QuestionType/UserFromGroupImplementation.php:47
+msgid "User from a group"
+msgstr "Usuario de un grupo"
+
+#: src/Console/DiagnoseCommand.php:39 src/Console/DiagnoseCommand.php:40
+msgid "YES"
+msgstr "SÍ"
+
+#: src/Controller/ValidationQuestionsController.php:42
+#: src/Controller/ValidationQuestionsController.php:97
+msgid "You do not have permission to edit this form."
+msgstr "No tiene permiso para editar este formulario."
+
+#: src/Controller/UserLookupController.php:87
+msgid "You do not have permission to look up these users, or the configured group is unavailable."
+msgstr "No tiene permiso para consultar estos usuarios o el grupo configurado no está disponible."
+
+#: src/AccessPolicy.php:305 src/Controller/UserLookupController.php:40
+msgid "You do not have permission to look up these users."
+msgstr "No tiene permiso para consultar estos usuarios."
+
+#: src/Controller/UserLookupController.php:48 src/Controller/ValidationQuestionsController.php:47
+msgid "Your session has expired. Reload the form."
+msgstr "Su sesión ha caducado. Recargue el formulario."
+
+#: src/Compatibility.php:255
+msgid "extension signature changed: "
+msgstr "firma de extensión modificada: "
+
+#: src/Compatibility.php:97
+msgid "failed to verify native contracts; check the GLPI environment diagnostics"
+msgstr "error al comprobar los contratos nativos; consulte el diagnóstico del entorno GLPI"
+
+#: src/Compatibility.php:149 src/Compatibility.php:187
+msgid "missing class: "
+msgstr "clase ausente: "
+
+#: src/Compatibility.php:209
+msgid "missing constant: "
+msgstr "constante ausente: "
+
+#: src/Compatibility.php:241
+msgid "missing extension contract: "
+msgstr "contrato de extensión ausente: "
+
+#: src/Compatibility.php:250
+msgid "missing extension method: "
+msgstr "método de extensión ausente: "
+
+#: src/Compatibility.php:220
+msgid "missing form access parameter: "
+msgstr "parámetro de acceso al formulario ausente: "
+
+#: src/Compatibility.php:161
+msgid "missing interface: "
+msgstr "interfaz ausente: "
+
+#: src/Compatibility.php:192
+msgid "missing public method: "
+msgstr "método público ausente: "
+
+#: src/Compatibility.php:199
+msgid "native approval-by-answers strategy unavailable"
+msgstr "estrategia nativa de aprobación por respuestas no disponible"
+
+#: src/Compatibility.php:246
+msgid "native class became final: "
+msgstr "la clase nativa pasó a ser final: "
+
+#: src/Compatibility.php:260
+msgid "new required abstract method: "
+msgstr "nuevo método abstracto obligatorio: "
+
+#: src/Console/DiagnoseCommand.php:52
+msgid "valid configuration"
+msgstr "configuración válida"
+
+#: src/Compatibility.php:107
+msgid "version outside the stable GLPI 11 family (>=11.0.0 and <12.0.0)"
+msgstr "versión fuera de la rama estable GLPI 11 (>=11.0.0 y <12.0.0)"
+

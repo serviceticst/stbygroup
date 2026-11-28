@@ -1,0 +1,9 @@
+OK version-policy GLPI=12.0.0 admissible=yes runtime_without_core=denied
+OK version-policy GLPI=12.0.2 admissible=yes runtime_without_core=denied
+OK version-policy GLPI=12.0.13 admissible=yes runtime_without_core=denied
+OK version-policy GLPI=12.1.0 admissible=yes runtime_without_core=denied
+OK version-policy GLPI=12.0.99 admissible=yes runtime_without_core=denied
+OK version-policy GLPI=12.0.0-rc1 admissible=no runtime_without_core=denied
+OK version-policy GLPI=10.0.28 admissible=no runtime_without_core=denied
+OK version-policy GLPI=13.0.0 admissible=no runtime_without_core=denied
+OK version-policy GLPI=9.5.0 admissible=no runtime_without_core=denied
