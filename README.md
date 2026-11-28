@@ -1,5 +1,7 @@
 # ST Users by Group
 
+[Português (Brasil)](./README.en.md) | **English**
+
 ![GLPI](https://img.shields.io/badge/GLPI-11%20%7C%2012-36527B) ![GLPI 11](https://img.shields.io/badge/GLPI%2011-v1.0.0-1769AA) ![GLPI 12](https://img.shields.io/badge/GLPI%2012-v2.0.0-1769AA) ![License](https://img.shields.io/badge/license-GPL--3.0--or--later-1B7F4B) ![Languages](https://img.shields.io/badge/idiomas-4-555555)
 
 **Seleção de usuários por grupo nos formulários nativos do GLPI.**
