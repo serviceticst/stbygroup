@@ -8,8 +8,5 @@
 5. Na raiz real do GLPI, como o usuário de serviço, execute `php bin/console cache:clear` e `php bin/console plugins:stusersbygroup:diagnose --json`.
 6. Crie um formulário de teste com a pergunta User from a group (nome localizado), selecione um grupo e valide as permissões, os usuários elegíveis e a abertura de chamado com etapa de aprovação.
 
-## Já usa stusuariosgrupo?
-Não substitua a pasta, não desinstale o plugin antigo e não altere diretamente as classes no banco. Siga UPGRADE.md com backup e manutenção. A nova identidade representa um plugin distinto para o GLPI.
-
 ## Idiomas
 Em Preferências do usuário, altere o idioma do GLPI. Se necessário, encerre e inicie a sessão, limpe o cache e recarregue o navegador. Após instalar catálogos novos, um reload do PHP pode ser necessário em ambientes com cache persistente.
