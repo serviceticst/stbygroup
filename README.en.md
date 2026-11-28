@@ -112,5 +112,17 @@ Each ZIP includes `INSTALL.md`, `UPGRADE.md`, `CHANGELOG.md`, `COMPATIBILITY.md`
 
 Distributed under the **GNU General Public License v3.0 or later (GPL-3.0-or-later)**. See the `LICENSE` file included in the package.
 
-**Service TIC Soluções Tecnológicas**  
-[servicetic.com.br](https://servicetic.com.br)
+***
+
+### Developed by: Service TIC Technological Solutions
+
+- [![Email](https://img.icons8.com/ios-filled/16/ffffff/mail.png)](mailto:contato@servicetic.com.br) **Email**: [contato@servicetic.com.br](mailto:contato@servicetic.com.br)
+- [![Website](https://img.icons8.com/ios-filled/16/ffffff/domain.png)](http://www.servicetic.com.br) **Website**: [www.servicetic.com.br](http://www.servicetic.com.br)
+- [![LinkedIn](https://img.icons8.com/ios-filled/16/ffffff/linkedin-circled.png)](https://www.linkedin.com/company/serviceticst) **LinkedIn**: [@serviceticst](https://www.linkedin.com/company/serviceticst)
+- [![Instagram](https://img.icons8.com/ios-filled/16/ffffff/instagram-new.png)](https://www.instagram.com/serviceticst) **Instagram**: [@serviceticst](https://www.instagram.com/serviceticst)
+- [![Facebook](https://img.icons8.com/ios-filled/16/ffffff/facebook-new.png)](https://www.facebook.com/serviceticst) **Facebook**: [@serviceticst](https://www.facebook.com/serviceticst)
+- [![X](https://img.icons8.com/ios-filled/16/ffffff/x.png)](https://x.com/serviceticst) **X (Twitter)**: [@serviceticst](https://x.com/serviceticst)
+- [![YouTube](https://img.icons8.com/ios-filled/16/ffffff/youtube-squared.png)](https://youtube.com/c/serviceticst) **YouTube**: [@serviceticst](https://youtube.com/c/serviceticst)
+- [![WhatsApp](https://img.icons8.com/ios-filled/16/ffffff/whatsapp.png)](https://whatsapp.com/channel/0029VaAkV3P59PwXAiDepu3N) **WhatsApp Channel**: [Join our channel](https://whatsapp.com/channel/0029VaAkV3P59PwXAiDepu3N)
+
+[![Service TIC Technological Solutions](https://github.com/user-attachments/assets/17192a13-f0b6-4531-add0-99c7f46c24b0)](https://servicetic.com.br/links/)
